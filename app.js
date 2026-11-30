@@ -9,7 +9,6 @@
   const galleryState = new Map();
   const galleryScroll = new Map();
   const app = document.getElementById('app');
-  const stylesheet = document.getElementById('page-style');
   let activeViewer = null;
   let currentRoute = null;
   let lastIssueSlug = null;
@@ -32,9 +31,8 @@
   }
 
   function mount(type) {
+    document.documentElement.dataset.page = type;
     document.body.className = `${type}-page`;
-    const css = type === 'home' ? 'home.css' : 'magazine.css';
-    if (!stylesheet.href.endsWith(css)) stylesheet.href = css;
     app.replaceChildren(document.getElementById(`${type}-template`).content.cloneNode(true));
   }
 

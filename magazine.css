@@ -1,17 +1,18 @@
-:root{font-family:Arial,Helvetica,sans-serif;color:#15171b;background:#f3f0e9;font-synthesis:none}
+:root[data-page="gallery"]{color:#15171b;background:#f3f0e9;color-scheme:light}
+:root[data-page="viewer"]{color:#15171b;background:#14161a;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0}
 button,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit}
-.gallery-page{max-width:1650px;margin:auto;padding:0 clamp(20px,4.5vw,76px)}
+.gallery-page{max-width:1650px;margin:auto;padding:0 clamp(20px,4.5vw,76px);background:#f3f0e9;color:#15171b}
 .gallery-header{display:flex;align-items:end;gap:clamp(28px,6vw,110px);padding:64px 0 48px;border-bottom:1px solid #c9c5bc}
 .masthead{font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:clamp(86px,15vw,230px);font-weight:1000;font-style:italic;letter-spacing:-.12em;line-height:.75;white-space:nowrap;padding-right:.11em}
 .masthead span{color:#d92257;font-style:normal;letter-spacing:0}
 .header-text{max-width:510px}
 .home-link{display:inline-block;margin-bottom:22px;color:#d92257;font-size:12px;font-weight:700;text-decoration:none}
-.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.23em;font-weight:800;color:#d92257;margin:0 0 14px}
-h1{font-size:clamp(28px,3vw,47px);line-height:1.02;letter-spacing:-.055em;margin:0 0 16px}
+.gallery-page .eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.23em;font-weight:800;color:#d92257;margin:0 0 14px}
+.gallery-page h1{font-size:clamp(28px,3vw,47px);line-height:1.02;letter-spacing:-.055em;margin:0 0 16px}
 .lede{font-size:15px;line-height:1.55;color:#5b5c5b;margin:0}
 .story-source{display:inline-block;margin-top:16px;font-size:12px;font-weight:700;color:#d92257;text-decoration:none}
 .story-source:hover{text-decoration:underline}
