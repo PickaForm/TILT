@@ -1,4 +1,18 @@
 (() => {
+  const themeSwitch = document.getElementById('theme-switch');
+  const syncTheme = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeSwitch.setAttribute('aria-checked', String(dark));
+    themeSwitch.title = dark ? 'Passer en mode clair' : 'Passer en mode sombre';
+  };
+  syncTheme();
+  themeSwitch.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('magazine-theme', theme); } catch {}
+    syncTheme();
+  });
+
   const magazines = window.MAGAZINES || [];
   const grid = document.getElementById('magazine-grid');
   document.getElementById('magazine-count').textContent = `${magazines.length} revues`;

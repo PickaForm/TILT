@@ -79,6 +79,7 @@ remove(ROOT / 'tools/__pycache__')
 remove(ROOT / 'source/download-errors.json')
 remove(TILT / 'source/download-errors.json')
 remove(TILT / 'source/extraction-audit.json')
+remove(ROOT / 'amiga-news/anews-3-anews')
 
 for issue in TILT.iterdir():
     if issue.is_dir() and (issue / 'data.js').is_file():
@@ -93,7 +94,9 @@ for folder in [TILT / 'source', ROOT / 'source', *sorted((ROOT / 'source').iterd
     remove(folder / 'info')
 
 for transient in ('download-small.log', 'album-progress.log', 'notes-progress.log',
-                  'qa-gen4-reader.png', 'qa-gen4-gallery.png', 'qa-gen4-spread.png', 'qa-home.png'):
+                  'qa-gen4-reader.png', 'qa-gen4-gallery.png', 'qa-gen4-spread.png', 'qa-home.png',
+                  'theme-dark-qa.png', 'amiga-gallery-qa.png', 'amiga-albums.log',
+                  'amiga-notes.log'):
     remove(ROOT / transient)
 remove(ROOT / '.playwright-mcp')
 

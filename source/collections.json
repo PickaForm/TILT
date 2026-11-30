@@ -1,5 +1,13 @@
 [
   {
+    "slug": "amiga-news",
+    "name": "Amiga News",
+    "mag_id": 18,
+    "pages": 9,
+    "issues": 120,
+    "listed_gib": 4.53
+  },
+  {
     "slug": "amstar",
     "name": "Amstar",
     "mag_id": 24,

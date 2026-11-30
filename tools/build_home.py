@@ -16,6 +16,8 @@ for collection in collections:
         issues = [issue for issue in issues if issue['listing_page'] != 11]
     elif slug == 'joystick':
         issues = [issue for issue in issues if issue['listing_page'] != 12]
+    elif slug == 'amiga-news':
+        issues = [issue for issue in issues if issue['listing_page'] != 8]
     years = [int(year) for issue in issues for year in re.findall(r"\b(?:19|20)\d{2}\b", issue["title"])]
     cards.append({
         "slug": slug,

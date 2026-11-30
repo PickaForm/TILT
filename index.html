@@ -6,12 +6,27 @@
   <meta name="description" content="Une collection de magazines historiques de jeu vidéo et de micro-informatique à feuilleter.">
   <title>Archives de la presse jeu vidéo</title>
   <link rel="icon" href="tilt/src/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('magazine-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
   <link rel="stylesheet" href="home.css">
 </head>
 <body>
   <div class="site-shell">
     <header class="hero">
-      <p class="eyebrow">1982 — 2012 · La presse à redécouvrir</p>
+      <div class="hero-top">
+        <p class="eyebrow">1982 — 2012 · La presse à redécouvrir</p>
+        <div class="theme-control">
+          <span aria-hidden="true">Clair</span>
+          <button id="theme-switch" class="theme-switch" type="button" role="switch" aria-label="Mode sombre" aria-checked="false"><span class="theme-switch-thumb"></span></button>
+          <span aria-hidden="true">Sombre</span>
+        </div>
+      </div>
       <h1>Des magazines.<br><em>Des époques entières.</em></h1>
       <p class="intro">Choisissez une revue pour retrouver ses couvertures, puis tournez les pages comme si vous l’aviez encore entre les mains.</p>
     </header>

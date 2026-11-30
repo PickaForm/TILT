@@ -1,0 +1,62 @@
+{
+  "tilt": {
+    "title": "Quand le jeu vidéo avait tout à inventer.",
+    "intro": "Né en 1982, Tilt ouvrait ses pages aux consoles, aux ordinateurs, aux salles d’arcade et même aux jeux électroniques. Replongez dans ces bancs d’essai où chaque machine promettait un nouveau monde.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=28&page=presentation"
+  },
+  "amiga-news": {
+    "title": "Le rendez-vous des Amigaïstes.",
+    "intro": "Pendant près de dix ans, Amiga News a suivi les jeux, la création et la vidéo sur Amiga, sous la direction de Bruce Lepper. Conçu lui-même sur Amiga, le magazine se prolongea brièvement avec ANews à la fin des années 1990.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=18&page=presentation"
+  },
+  "amstar": {
+    "title": "Le CPC avait ses rendez-vous.",
+    "intro": "Avec Amstar, puis Amstar & CPC, les passionnés d’Amstrad retrouvaient jeux, astuces et programmes à saisir au clavier. Ces pages rappellent les longues soirées devant un écran vert ou couleur.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&page=presentation"
+  },
+  "amstrad-100": {
+    "title": "Cent pour cent CPC, cent pour cent passion.",
+    "intro": "Tests notés en pourcentage, listings, programmation et petites BD : le magazine officiel de l’Amstrad CPC avait un ton bien à lui. On y venait autant pour apprendre que pour retrouver l’humour de la rédaction.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=23&page=presentation"
+  },
+  "amstrad-magazine": {
+    "title": "Le plaisir de taper, tester, recommencer.",
+    "intro": "Dès 1985, Amstrad Magazine mêlait essais de logiciels et de matériel, astuces, interviews et longs listings BASIC. Chaque numéro proposait aussi un dossier pour explorer un nouvel usage du CPC.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=21&page=presentation"
+  },
+  "am-mag": {
+    "title": "La suite de l’aventure Amstrad.",
+    "intro": "Né dans la continuité d’Amstrad Magazine, Am Mag a poursuivi la numérotation et les rendez-vous des utilisateurs de CPC. Entre logiciels, listings et publicités d’époque, tout un petit monde revit.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=25&page=presentation"
+  },
+  "atari-1st": {
+    "title": "L’Atari ST entre en piste.",
+    "intro": "Consacré aux jeux sur Atari, Atari 1ST accompagnait les possesseurs de ST dans leurs découvertes et leurs envies de nouveautés. Ses couvertures ramènent au temps des disquettes et des écrans 16 bits.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=4&page=presentation"
+  },
+  "atari-magazine": {
+    "title": "L’Atari au cœur de la revue.",
+    "intro": "Édité par Atari France, Atari Magazine suivait les micro-ordinateurs de la marque avec une approche pratique et professionnelle. De la première version à la nouvelle formule de 1989, ses pages racontent la vie de la communauté ST.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&page=presentation"
+  },
+  "cpc": {
+    "title": "Les listings qui faisaient veiller tard.",
+    "intro": "CPC parlait aux curieux de l’Amstrad avec des programmes à recopier, du BASIC Locomotive, des astuces et des idées à essayer soi-même. On y retrouve le plaisir patient de comprendre sa machine ligne après ligne.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=17&page=presentation"
+  },
+  "gen-4": {
+    "title": "L’autre grande voix des jeux sur micro.",
+    "intro": "Lancé en 1987 comme un guide des jeux vidéo, Génération 4 est devenu l’un des rendez-vous marquants de la presse micro, aux côtés de Joystick. Tests, découvertes et couvertures spectaculaires racontent ici les métamorphoses du jeu vidéo.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=27&page=presentation"
+  },
+  "joystick": {
+    "title": "Une liberté de ton inoubliable.",
+    "intro": "D’abord hebdomadaire en 1988, Joystick prend son élan en mensuel en 1990. Ses tests, ses dessinateurs et ses signatures au style bien trempé ont marqué des générations de joueurs.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=30&page=presentation"
+  },
+  "micronews": {
+    "title": "Du MSX à tous les micros.",
+    "intro": "Né sous le nom de MSX News en 1986, le titre devient Micro News au numéro 6 et ouvre plus largement ses pages au jeu vidéo. Son ton espiègle et ses nouvelles abondantes ont laissé de vrais souvenirs de lecture.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=8&page=presentation"
+  }
+}

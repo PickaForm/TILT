@@ -1,4 +1,5 @@
 """Collect the source site's issue scan notes without downloading archives."""
+import argparse
 import concurrent.futures
 import json
 import time
@@ -8,6 +9,10 @@ import requests
 from bs4 import BeautifulSoup
 
 from build_remote_site import ROOT, COLLECTIONS, filtered_issues
+
+parser = argparse.ArgumentParser()
+parser.add_argument('slugs', nargs='*')
+requested = set(parser.parse_args().slugs)
 
 
 def fetch(task):
@@ -34,6 +39,8 @@ def fetch(task):
 
 for collection in COLLECTIONS:
     slug = collection['slug']
+    if requested and slug not in requested:
+        continue
     source = ROOT / 'source' / slug
     inventory = filtered_issues(slug, json.loads((source / 'inventory.json').read_text(encoding='utf-8')))
     target = source / 'scan-notes.json'

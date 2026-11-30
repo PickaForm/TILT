@@ -1,13 +1,15 @@
 """Validate every generated catalogue and remote reader manifest."""
 import json
+from html import unescape
 from pathlib import Path
 from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SLUGS = ('tilt', 'amstar', 'amstrad-100', 'amstrad-magazine', 'am-mag',
+SLUGS = ('tilt', 'amiga-news', 'amstar', 'amstrad-100', 'amstrad-magazine', 'am-mag',
          'atari-1st', 'atari-magazine', 'cpc', 'gen-4', 'joystick', 'micronews')
-EXPECTED = (139, 50, 49, 31, 22, 18, 53, 60, 201, 299, 50)
+EXPECTED = (139, 117, 50, 49, 31, 22, 18, 53, 60, 201, 299, 50)
+EDITORIAL = json.loads((ROOT / 'source/editorial.json').read_text(encoding='utf-8'))
 
 
 def js(path):
@@ -20,7 +22,13 @@ for slug, expected in zip(SLUGS, EXPECTED):
     catalogue = js(magazine / 'src/catalogue.js')
     assert len(catalogue) == expected, (slug, len(catalogue), expected)
     assert len({item['slug'] for item in catalogue}) == expected, slug
-    assert (magazine / 'src/index.html').is_file(), slug
+    gallery = magazine / 'src/index.html'
+    assert gallery.is_file(), slug
+    gallery_html = unescape(gallery.read_text(encoding='utf-8'))
+    assert EDITORIAL[slug]['title'] in gallery_html, slug
+    assert EDITORIAL[slug]['intro'] in gallery_html, slug
+    assert EDITORIAL[slug]['source'] in gallery_html, slug
+    assert 'Le magazine, page après page.' not in gallery_html, slug
     for card in catalogue:
         path = magazine / card['slug']
         assert (path / 'index.html').is_file(), path

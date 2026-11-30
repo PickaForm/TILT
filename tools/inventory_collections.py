@@ -1,5 +1,6 @@
-"""Inventory the requested magazines before downloading their archives."""
+"""Inventory magazine issues and covers from the source catalogue."""
 
+import argparse
 import concurrent.futures
 import json
 import re
@@ -13,6 +14,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://www.abandonware-magazines.org/"
 COLLECTIONS = [
+    ("amiga-news", "Amiga News", 18),
     ("amstar", "Amstar", 24),
     ("amstrad-100", "Amstrad 100%", 23),
     ("amstrad-magazine", "Amstrad Magazine", 21),
@@ -111,7 +113,20 @@ def inventory_collection(collection):
     return {"slug": slug, "name": name, "mag_id": mag_id, "pages": len(pages), "issues": len(issues), "listed_gib": round(total_mb / 1024, 2)}
 
 
-with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
-    results = list(executor.map(inventory_collection, COLLECTIONS))
-(ROOT / "source" / "collections.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
-print("TOTAL", sum(x["issues"] for x in results), "issues,", round(sum(x["listed_gib"] for x in results), 2), "GiB of listed ZIP files")
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('slugs', nargs='*', help='Collections to refresh; all if omitted')
+    args = parser.parse_args()
+    requested = set(args.slugs) if args.slugs else {slug for slug, _, _ in COLLECTIONS}
+    unknown = requested - {slug for slug, _, _ in COLLECTIONS}
+    if unknown:
+        parser.error(f'Unknown collections: {", ".join(sorted(unknown))}')
+    selected = [collection for collection in COLLECTIONS if collection[0] in requested]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+        fresh = {result['slug']: result for result in executor.map(inventory_collection, selected)}
+    path = ROOT / 'source/collections.json'
+    existing = {item['slug']: item for item in json.loads(path.read_text(encoding='utf-8'))} if path.exists() else {}
+    existing.update(fresh)
+    results = [existing[slug] for slug, _, _ in COLLECTIONS if slug in existing]
+    path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
+    print('TOTAL', sum(x['issues'] for x in results), 'listed entries')

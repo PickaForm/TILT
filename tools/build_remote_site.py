@@ -14,6 +14,7 @@ from page_parser import page_numbers, simplify
 
 ROOT = Path(__file__).resolve().parents[1]
 COLLECTIONS = json.loads((ROOT / 'source/collections.json').read_text(encoding='utf-8'))
+EDITORIAL = json.loads((ROOT / 'source/editorial.json').read_text(encoding='utf-8'))
 TILT = ROOT / 'tilt'
 CATALOGUE = 'window.TILT_CATALOGUE = '
 ISSUE = 'window.TILT_ISSUE = '
@@ -47,7 +48,10 @@ def compact_issue(data):
 
 
 def filtered_issues(slug, issues):
-    return [issue for issue in issues if not (slug == 'gen-4' and issue['listing_page'] == 11 or slug == 'joystick' and issue['listing_page'] == 12)]
+    filtered = [issue for issue in issues if not (slug == 'gen-4' and issue['listing_page'] == 11 or slug == 'joystick' and issue['listing_page'] == 12 or slug == 'amiga-news' and issue['listing_page'] == 8)]
+    if slug == 'amiga-news':
+        filtered.sort(key=lambda issue: (issue['listing_page'] == 7, int(re.search(r'Numéro\s+(\d+)', issue['title']).group(1))))
+    return filtered
 
 
 def source_key(value):
@@ -135,11 +139,15 @@ def complete_issue(slug, label, date, year, kind, collection, source, cover, ima
     }
 
 
-def make_gallery_html(name, mag_id, catalog):
+def make_gallery_html(slug, name, mag_id, catalog):
     years = [issue['year'] for issue in catalog if issue['year']]
     period = f'{min(years)}–{max(years)}' if years else 'Les archives'
     from html import escape
     name = escape(name)
+    story = EDITORIAL[slug]
+    story_title = escape(story['title'])
+    story_intro = escape(story['intro'])
+    story_source = escape(story['source'], quote=True)
     return f'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Les couvertures de {name}, à feuilleter page après page."><title>{name} — Les archives</title>
@@ -147,8 +155,9 @@ def make_gallery_html(name, mag_id, catalog):
 <body class="gallery-page"><header class="gallery-header">
 <div class="masthead collection-masthead" aria-label="{name}">{name}<span>·</span></div>
 <div class="header-text"><a class="home-link" href="../../index.html">← Tous les magazines</a>
-<p class="eyebrow">Les archives · {period}</p><h1>Le magazine, page après page.</h1>
-<p class="lede">Toutes les couvertures de <em>{name}</em>. Choisissez un numéro pour le feuilleter.</p></div></header>
+<p class="eyebrow">Les archives · {period}</p><h1>{story_title}</h1>
+<p class="lede">{story_intro}</p>
+<a class="story-source" href="{story_source}" target="_blank" rel="noopener noreferrer">L’histoire de la revue ↗</a></div></header>
 <nav class="filters" aria-label="Filtres de la galerie"><div class="filter-tabs" role="group" aria-label="Type de numéro">
 <button class="filter-button active" type="button" data-kind="all" aria-pressed="true">Tous</button>
 <button class="filter-button" type="button" data-kind="regular" aria-pressed="false">Numéros</button>
@@ -184,6 +193,11 @@ def build_new_collections():
         used = set()
         for item in inventory:
             issue_slug, label, date, year, kind = issue_identity(item['title'], item['id'])
+            if slug == 'amiga-news' and item['listing_page'] == 7:
+                number = int(re.search(r'Numéro\s+(\d+)', item['title']).group(1))
+                issue_slug = f'anews-{number:03d}'
+                label = f'N° {number:02d} · ANews'
+                kind = 'special'
             if issue_slug in used:
                 issue_slug += '-' + item['id']
             used.add(issue_slug)
@@ -197,7 +211,7 @@ def build_new_collections():
             write_js(directory / 'data.js', ISSUE, compact_issue(data))
             catalog.append(card)
         write_js(assets / 'catalogue.js', CATALOGUE, catalog)
-        (assets / 'index.html').write_text(make_gallery_html(name, collection['mag_id'], catalog), encoding='utf-8')
+        (assets / 'index.html').write_text(make_gallery_html(slug, name, collection['mag_id'], catalog), encoding='utf-8')
         print(f'{name}: {len(catalog)} issues, {sum(c["missingCount"] for c in catalog)} missing positions')
         total += len(catalog)
     return total

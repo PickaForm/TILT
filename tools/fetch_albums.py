@@ -1,5 +1,6 @@
 """Collect direct full-resolution image links for all requested issues."""
 
+import argparse
 import concurrent.futures
 import gzip
 import json
@@ -15,6 +16,11 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 COLLECTIONS = json.loads((ROOT / "source" / "collections.json").read_text(encoding="utf-8"))
 COLLECTIONS.append({"slug": "tilt", "name": "Tilt", "issues": 139})
+parser = argparse.ArgumentParser()
+parser.add_argument('slugs', nargs='*')
+requested = set(parser.parse_args().slugs)
+if requested:
+    COLLECTIONS = [collection for collection in COLLECTIONS if collection['slug'] in requested]
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".tif", ".tiff")
 
 
@@ -63,6 +69,8 @@ for collection in COLLECTIONS:
     slug = collection["slug"]
     source = source_for(slug)
     issues = json.loads((source / "inventory.json").read_text(encoding="utf-8"))
+    if slug == 'amiga-news':
+        issues = [issue for issue in issues if issue['listing_page'] != 8]
     destination = source / "albums.json.gz"
     if destination.exists():
         with gzip.open(destination, 'rt', encoding='utf-8') as stream:
