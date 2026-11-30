@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Une collection de magazines historiques de jeu vidéo et de micro-informatique à feuilleter.">
+  <meta name="description" content="Des magazines historiques de jeu vidéo et de micro-informatique à feuilleter.">
   <title>Archives de la presse jeu vidéo</title>
-  <link rel="icon" href="tilt/src/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem('magazine-theme') ||
@@ -14,27 +14,85 @@
       document.documentElement.dataset.theme = 'light';
     }
   </script>
-  <link rel="stylesheet" href="home.css">
+  <link id="page-style" rel="stylesheet" href="home.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
-<body>
-  <div class="site-shell">
-    <header class="hero">
-      <div class="hero-top">
-        <p class="eyebrow">1982 — 2012 · La presse à redécouvrir</p>
-        <div class="theme-control">
-          <span aria-hidden="true">Clair</span>
-          <button id="theme-switch" class="theme-switch" type="button" role="switch" aria-label="Mode sombre" aria-checked="false"><span class="theme-switch-thumb"></span></button>
-          <span aria-hidden="true">Sombre</span>
+<body class="home-page">
+  <div id="app"></div>
+
+  <template id="home-template">
+    <div class="site-shell">
+      <header class="hero">
+        <div class="hero-top">
+          <p class="eyebrow">1982 — 2012 · La presse à redécouvrir</p>
+          <div class="theme-control">
+            <span aria-hidden="true">Clair</span>
+            <button id="theme-switch" class="theme-switch" type="button" role="switch" aria-label="Mode sombre" aria-checked="false"><span class="theme-switch-thumb"></span></button>
+            <span aria-hidden="true">Sombre</span>
+          </div>
         </div>
+        <h1>Des magazines.<br><em>Des époques entières.</em></h1>
+        <p class="intro">Choisissez une revue pour retrouver ses couvertures, puis tournez les pages comme si vous l’aviez encore entre les mains.</p>
+      </header>
+      <div class="section-heading"><h2>Les collections</h2><span id="magazine-count"></span></div>
+      <main id="magazine-grid" class="magazine-grid" aria-label="Choisir un magazine"></main>
+      <footer><span>Archives interactives de la presse jeu vidéo.</span><a href="https://www.abandonware-magazines.org/" target="_blank" rel="noopener noreferrer">Images : Abandonware Magazines ↗</a></footer>
+    </div>
+  </template>
+
+  <template id="gallery-template">
+    <header class="gallery-header">
+      <div class="masthead" id="masthead"></div>
+      <div class="header-text">
+        <a class="home-link" href="#/">← Tous les magazines</a>
+        <p class="eyebrow" id="gallery-period"></p>
+        <h1 id="gallery-heading"></h1>
+        <p class="lede" id="gallery-intro"></p>
+        <a class="story-source" id="story-source" target="_blank" rel="noopener noreferrer">L’histoire de la revue ↗</a>
       </div>
-      <h1>Des magazines.<br><em>Des époques entières.</em></h1>
-      <p class="intro">Choisissez une revue pour retrouver ses couvertures, puis tournez les pages comme si vous l’aviez encore entre les mains.</p>
     </header>
-    <div class="section-heading"><h2>Les collections</h2><span id="magazine-count"></span></div>
-    <main id="magazine-grid" class="magazine-grid" aria-label="Choisir un magazine"></main>
-    <footer><span>Archives interactives de la presse jeu vidéo.</span><a href="https://www.abandonware-magazines.org/" target="_blank" rel="noopener noreferrer">Images : Abandonware Magazines ↗</a></footer>
-  </div>
-  <script src="collections.js"></script>
-  <script src="home.js"></script>
+    <nav class="filters" aria-label="Filtres de la galerie">
+      <div class="filter-tabs" role="group" aria-label="Type de numéro">
+        <button class="filter-button active" type="button" data-kind="all" aria-pressed="true">Tous</button>
+        <button class="filter-button" type="button" data-kind="regular" aria-pressed="false">Numéros</button>
+        <button class="filter-button" type="button" data-kind="special" aria-pressed="false">Hors-série</button>
+      </div>
+      <div class="filter-right">
+        <label for="year-filter">Année</label>
+        <select id="year-filter"><option value="all">Toutes</option></select>
+        <span id="result-count" aria-live="polite"></span>
+      </div>
+    </nav>
+    <main id="gallery" class="cover-grid" aria-label="Couvertures des magazines"></main>
+    <footer class="gallery-footer">
+      <span id="gallery-footer-text"></span>
+      <a id="gallery-source" target="_blank" rel="noopener noreferrer">Scans : Abandonware Magazines ↗</a>
+    </footer>
+  </template>
+
+  <template id="viewer-template">
+    <header class="viewer-header">
+      <a id="back-link" class="back-link" href="#/" aria-label="Retour à la galerie" title="Retour à la galerie (Échap)">‹</a>
+      <div class="viewer-title"><strong id="issue-label"></strong><span id="issue-date"></span></div>
+      <div class="spacer"></div>
+      <button id="index-button" class="index-button" type="button" aria-expanded="false" aria-controls="index-panel">Index des pages</button>
+    </header>
+    <main id="stage" class="reader-stage" aria-label="Pages du magazine"></main>
+    <footer class="viewer-footer">
+      <button id="previous" class="nav-button" type="button" aria-label="Pages précédentes" title="Pages précédentes (←)">‹</button>
+      <span id="page-progress" class="page-progress" aria-live="polite"></span>
+      <button id="next" class="nav-button" type="button" aria-label="Pages suivantes" title="Pages suivantes (→)">›</button>
+      <span class="viewer-hint">← → pour tourner les pages · Échap pour la galerie</span>
+    </footer>
+    <div id="index-panel" class="index-panel" hidden>
+      <aside class="panel-content" aria-label="Index des pages">
+        <div class="panel-header"><h2>Index des pages</h2><button id="close-panel" class="icon-button" type="button" aria-label="Fermer l’index">×</button></div>
+        <div id="panel-body" class="panel-body"><a id="source-link" class="panel-source" target="_blank" rel="noopener noreferrer">Voir ce numéro sur Abandonware Magazines ↗</a></div>
+      </aside>
+    </div>
+  </template>
+
+  <noscript>Activez JavaScript pour consulter les magazines.</noscript>
 </body>
 </html>

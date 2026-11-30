@@ -1,0 +1,80 @@
+"""Validate the single data.js and compare it with legacy manifests if present."""
+
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read_js(path):
+    return json.loads(path.read_text(encoding='utf-8').split('=', 1)[1].strip(' ;\n'))
+
+
+collections = read_js(ROOT / 'data.js')
+assert len(collections) == 12
+assert len({collection['slug'] for collection in collections}) == len(collections)
+assert (ROOT / 'index.html').is_file()
+assert (ROOT / 'app.js').is_file()
+
+legacy_home = ROOT / 'collections.js'
+home = read_js(legacy_home) if legacy_home.exists() else None
+issue_count = scan_count = gap_count = 0
+
+for index, collection in enumerate(collections):
+    slug = collection['slug']
+    assert collection['name'] and collection['heading'] and collection['intro']
+    assert urlsplit(collection['cover']).hostname == 'www.abandonware-magazines.org'
+    if home:
+        assert (slug, collection['name'], len(collection['issues'])) == (
+            home[index]['slug'], home[index]['name'], home[index]['issues'])
+        legacy_catalogue = read_js(ROOT / slug / 'src/catalogue.js')
+        assert len(legacy_catalogue) == len(collection['issues'])
+    else:
+        legacy_catalogue = [None] * len(collection['issues'])
+
+    assert len({issue['slug'] for issue in collection['issues']}) == len(collection['issues'])
+    for issue, card in zip(collection['issues'], legacy_catalogue):
+        assert issue['label'] and issue['date'] and issue['source']
+        assert urlsplit(issue['cover']).hostname == 'www.abandonware-magazines.org'
+        assert urlsplit(issue['source']).hostname == 'www.abandonware-magazines.org'
+        assert issue['pages'] and len(issue['pages']) % 2 == 0
+        for encoded in issue['pages']:
+            if encoded is None:
+                gap_count += 1
+                continue
+            assert isinstance(encoded, int) and 0 <= encoded < len(issue['files']) * 3
+            file = issue['files'][encoded // 3]
+            url = file if file.startswith('https://') else issue['base'] + file
+            assert urlsplit(url).hostname == 'download.abandonware.org', (slug, issue['slug'])
+            scan_count += 1
+        issue_count += 1
+
+        if card:
+            assert (issue['slug'], issue['label'], issue['date'], issue['cover']) == (
+                card['slug'], card['label'], card['date'], card['cover'])
+            legacy = read_js(ROOT / slug / issue['slug'] / 'data.js')
+            assert len(issue['pages']) == legacy['lastPage']
+            assert issue.get('pageLabels', {}) == legacy.get('pageLabels', {})
+            assert issue.get('notes', []) == [
+                {'name': note['name'], 'text': note['text']}
+                for note in legacy.get('notes', [])]
+            assert issue.get('extras', []) == [
+                {'name': extra['name'], 'src': extra['src']}
+                for extra in legacy.get('extras', [])]
+            for number, encoded in enumerate(issue['pages'], 1):
+                old = legacy['pages'].get(str(number))
+                if encoded is None:
+                    assert old is None, (slug, issue['slug'], number)
+                else:
+                    file = issue['files'][encoded // 3]
+                    url = file if file.startswith('https://') else issue['base'] + file
+                    assert old and url == old['src'], (slug, issue['slug'], number)
+                    assert encoded % 3 == {None: 0, 'left': 1, 'right': 2}[old.get('side')]
+    print(f'{collection["name"]}: {len(collection["issues"])} numéros', flush=True)
+
+assert issue_count == 1089
+assert scan_count == 138462
+assert gap_count == 3586
+print(f'Validated {issue_count} issues, {scan_count} scans, {gap_count} missing positions.')
