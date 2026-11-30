@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Feuilleter ce numéro de Amstrad 100%, page après page.">
+  <title>Amstrad 100% — Lecture</title>
+  <link rel="icon" href="../src/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../src/style.css">
+</head>
+<body class="viewer-page">
+  <header class="viewer-header">
+    <a id="back-link" class="back-link" href="../src/index.html" aria-label="Retour à la galerie" title="Retour à la galerie (Échap)">‹</a>
+    <div class="viewer-title"><strong id="issue-label"></strong><span id="issue-date"></span></div>
+    <div class="spacer"></div>
+    <button id="index-button" class="index-button" type="button" aria-expanded="false" aria-controls="index-panel">Index des pages</button>
+  </header>
+  <main id="stage" class="reader-stage" aria-label="Pages du magazine"></main>
+  <footer class="viewer-footer">
+    <button id="previous" class="nav-button" type="button" aria-label="Pages précédentes" title="Pages précédentes (←)">‹</button>
+    <span id="page-progress" class="page-progress" aria-live="polite"></span>
+    <button id="next" class="nav-button" type="button" aria-label="Pages suivantes" title="Pages suivantes (→)">›</button>
+    <span class="viewer-hint">← → pour tourner les pages · Échap pour la galerie</span>
+  </footer>
+  <div id="index-panel" class="index-panel" hidden>
+    <aside class="panel-content" aria-label="Index des pages">
+      <div class="panel-header"><h2>Index des pages</h2><button id="close-panel" class="icon-button" type="button" aria-label="Fermer l’index">×</button></div>
+      <div id="panel-body" class="panel-body"><a id="source-link" class="panel-source" href="#" target="_blank" rel="noopener noreferrer">Voir ce numéro sur Abandonware Magazines ↗</a></div>
+    </aside>
+  </div>
+  <script src="data.js"></script>
+  <script src="../src/viewer.js"></script>
+</body>
+</html>

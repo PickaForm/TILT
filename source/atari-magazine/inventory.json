@@ -1,0 +1,638 @@
+[
+  {
+    "id": "8",
+    "title": "Numéro 01 - Mai 1989",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=8&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero01.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=8",
+    "size_mb_listed": 24.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero01.zip"
+    ]
+  },
+  {
+    "id": "1121",
+    "title": "Numéro 02 - Juin 1989",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1121&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero02.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1121",
+    "size_mb_listed": 28.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero02.zip"
+    ]
+  },
+  {
+    "id": "1122",
+    "title": "Numéro 03 - Juillet/Août 1989",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1122&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero03.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1122",
+    "size_mb_listed": 30.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero03.zip"
+    ]
+  },
+  {
+    "id": "1255",
+    "title": "Numéro 04 - Septembre 1989",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1255&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero04.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1255",
+    "size_mb_listed": 32.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero04.zip"
+    ]
+  },
+  {
+    "id": "1123",
+    "title": "Numéro 05 - Octobre 1989",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1123&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero05.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1123",
+    "size_mb_listed": 29.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero05.zip"
+    ]
+  },
+  {
+    "id": "1124",
+    "title": "Numéro 06 - Novembre 1989",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1124&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero06.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1124",
+    "size_mb_listed": 33.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero06.zip"
+    ]
+  },
+  {
+    "id": "1125",
+    "title": "Numéro 07 - Décembre 1989",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1125&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero07.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1125",
+    "size_mb_listed": 34.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero07.zip"
+    ]
+  },
+  {
+    "id": "1126",
+    "title": "Numéro 08 - Janvier 1990",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1126&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero08.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1126",
+    "size_mb_listed": 38.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero08.zip"
+    ]
+  },
+  {
+    "id": "1127",
+    "title": "Numéro 09 - Février 1990",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1127&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero09.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1127",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero09.zip"
+    ]
+  },
+  {
+    "id": "1128",
+    "title": "Numéro 10 - Mars 1990",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1128&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero10.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1128",
+    "size_mb_listed": 39.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero10.zip"
+    ]
+  },
+  {
+    "id": "1129",
+    "title": "Numéro 11 - Avril 1990",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1129&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero11.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1129",
+    "size_mb_listed": 36.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero11.zip"
+    ]
+  },
+  {
+    "id": "1131",
+    "title": "Numéro 12 - Mai 1990",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1131&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero12.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1131",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero12.zip"
+    ]
+  },
+  {
+    "id": "1130",
+    "title": "Numéro 13 - Juin 1990",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1130&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero13.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1130",
+    "size_mb_listed": 36.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero13.zip"
+    ]
+  },
+  {
+    "id": "1132",
+    "title": "Numéro 14 - Juillet/Août 1990",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1132&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero14.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1132",
+    "size_mb_listed": 54.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero14.zip"
+    ]
+  },
+  {
+    "id": "1133",
+    "title": "Numéro 15 - Septembre 1990",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1133&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero15.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1133",
+    "size_mb_listed": 38.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero15.zip"
+    ]
+  },
+  {
+    "id": "1077",
+    "title": "Numéro 16 - Octobre 1990",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1077&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero16.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1077",
+    "size_mb_listed": 57.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero16.zip"
+    ]
+  },
+  {
+    "id": "1078",
+    "title": "Numéro 17 - Novembre 1990",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1078&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero17.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1078",
+    "size_mb_listed": 40.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero17.zip"
+    ]
+  },
+  {
+    "id": "1079",
+    "title": "Numéro 18 - Décembre 1990",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1079&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero18.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1079",
+    "size_mb_listed": 45.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero18.zip"
+    ]
+  },
+  {
+    "id": "1100",
+    "title": "Numéro 19 - Janvier 1991",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1100&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero19.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1100",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero19.zip"
+    ]
+  },
+  {
+    "id": "1101",
+    "title": "Numéro 20 - Février 1991",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1101&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero20.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1101",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero20.zip"
+    ]
+  },
+  {
+    "id": "1102",
+    "title": "Numéro 21 - Mars 1991",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1102&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero21.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1102",
+    "size_mb_listed": 38.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero21.zip"
+    ]
+  },
+  {
+    "id": "1103",
+    "title": "Numéro 22 - Avril 1991",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1103&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero22.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1103",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero22.zip"
+    ]
+  },
+  {
+    "id": "1106",
+    "title": "Numéro 23 - Mai 1991",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1106&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero23.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1106",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero23.zip"
+    ]
+  },
+  {
+    "id": "1107",
+    "title": "Numéro 24 - Juin 1991",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1107&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero24.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1107",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero24.zip"
+    ]
+  },
+  {
+    "id": "1108",
+    "title": "Numéro 25 - Juillet/Août 1991",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1108&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero25.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1108",
+    "size_mb_listed": 54.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero25.zip"
+    ]
+  },
+  {
+    "id": "1109",
+    "title": "Numéro 26 - Septembre 1991",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1109&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero26.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1109",
+    "size_mb_listed": 38.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero26.zip"
+    ]
+  },
+  {
+    "id": "1110",
+    "title": "Numéro 27 - Octobre 1991",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1110&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero27.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1110",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero27.zip"
+    ]
+  },
+  {
+    "id": "1111",
+    "title": "Numéro 28 - Novembre 1991",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1111&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero28.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1111",
+    "size_mb_listed": 36.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero28.zip"
+    ]
+  },
+  {
+    "id": "1112",
+    "title": "Numéro 29 - Décembre 1991",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1112&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero29.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1112",
+    "size_mb_listed": 36.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero29.zip"
+    ]
+  },
+  {
+    "id": "1113",
+    "title": "Numéro 30 - Janvier 1992",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1113&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero30.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1113",
+    "size_mb_listed": 35.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero30.zip"
+    ]
+  },
+  {
+    "id": "1114",
+    "title": "Numéro 31 - Février 1992",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1114&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero31.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1114",
+    "size_mb_listed": 35.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero31.zip"
+    ]
+  },
+  {
+    "id": "1115",
+    "title": "Numéro 32 - Mars 1992",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1115&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero32.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1115",
+    "size_mb_listed": 35.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero32.zip"
+    ]
+  },
+  {
+    "id": "1116",
+    "title": "Numéro 33 - Avril 1992",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1116&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero33.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1116",
+    "size_mb_listed": 36.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero33.zip"
+    ]
+  },
+  {
+    "id": "1117",
+    "title": "Numéro 34 - Mai 1992",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1117&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero34.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1117",
+    "size_mb_listed": 38.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero34.zip"
+    ]
+  },
+  {
+    "id": "1118",
+    "title": "Numéro 35 - Juin 1992",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1118&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero35.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1118",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero35.zip"
+    ]
+  },
+  {
+    "id": "1119",
+    "title": "Numéro 36 - Juillet/Août 1992",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1119&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero36.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1119",
+    "size_mb_listed": 51.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero36.zip"
+    ]
+  },
+  {
+    "id": "1120",
+    "title": "Numéro 37 - Septembre 1992",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1120&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numero37.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1120",
+    "size_mb_listed": 33.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numero37.zip"
+    ]
+  },
+  {
+    "id": "988",
+    "title": "Numéro HS 01 - Mai 1988",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=988&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numerohs01.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=988",
+    "size_mb_listed": 26.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numerohs01.zip"
+    ]
+  },
+  {
+    "id": "1042",
+    "title": "Numéro HS 02 - 1991",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1042&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numerohs02.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1042",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numerohs02.zip"
+    ]
+  },
+  {
+    "id": "1134",
+    "title": "Numéro HS 03 - Janvier 1993",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1134&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numerohs03.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1134",
+    "size_mb_listed": 42.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numerohs03.zip"
+    ]
+  },
+  {
+    "id": "1135",
+    "title": "Numéro HS 04 - Mars/Avril 1993",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1135&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numerohs04.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1135",
+    "size_mb_listed": 32.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numerohs04.zip"
+    ]
+  },
+  {
+    "id": "1136",
+    "title": "Numéro HS 05 - Eté 1993",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1136&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazine_numerohs05.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1136",
+    "size_mb_listed": 28.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazine_numerohs05.zip"
+    ]
+  },
+  {
+    "id": "1252",
+    "title": "Numéro 01 PV - Juillet/Août 1987",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1252&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazinepv_numero01.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1252",
+    "size_mb_listed": 25.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazinepv_numero01.zip"
+    ]
+  },
+  {
+    "id": "1161",
+    "title": "Numéro 02 PV - Septembre/Octobre 1987",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1161&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazinepv_numero02.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1161",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazinepv_numero02.zip"
+    ]
+  },
+  {
+    "id": "1162",
+    "title": "Numéro 03 PV - Novembre/Décembre 1987",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1162&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazinepv_numero03.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1162",
+    "size_mb_listed": 38.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazinepv_numero03.zip"
+    ]
+  },
+  {
+    "id": "1163",
+    "title": "Numéro 04 PV - Janvier/Février 1988",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1163&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazinepv_numero04.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1163",
+    "size_mb_listed": 38.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazinepv_numero04.zip"
+    ]
+  },
+  {
+    "id": "1164",
+    "title": "Numéro 05 PV - Mars/Avril 1988",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1164&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazinepv_numero05.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1164",
+    "size_mb_listed": 33.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazinepv_numero05.zip"
+    ]
+  },
+  {
+    "id": "1165",
+    "title": "Numéro 06 PV - Juin/Juillet 1988",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1165&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazinepv_numero06.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1165",
+    "size_mb_listed": 27.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazinepv_numero06.zip"
+    ]
+  },
+  {
+    "id": "1166",
+    "title": "Numéro 07 PV - Septembre 1988",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1166&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazinepv_numero07.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1166",
+    "size_mb_listed": 30.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazinepv_numero07.zip"
+    ]
+  },
+  {
+    "id": "1167",
+    "title": "Numéro 08 PV - Octobre 1988",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1167&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazinepv_numero08.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1167",
+    "size_mb_listed": 33.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazinepv_numero08.zip"
+    ]
+  },
+  {
+    "id": "1168",
+    "title": "Numéro 09 PV - Novembre/Décembre 1988",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1168&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazinepv_numero09.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1168",
+    "size_mb_listed": 30.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazinepv_numero09.zip"
+    ]
+  },
+  {
+    "id": "1041",
+    "title": "Numéro 10 PV - Janvier 1989",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1041&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazinepv_numero10.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1041",
+    "size_mb_listed": 34.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazinepv_numero10.zip"
+    ]
+  },
+  {
+    "id": "1169",
+    "title": "Numéro 11 PV - Avril 1989",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=5&num=1169&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Atari magazine/atarimagazinepv_numero11.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1169",
+    "size_mb_listed": 26.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Atari magazine/atarimagazinepv_numero11.zip"
+    ]
+  }
+]

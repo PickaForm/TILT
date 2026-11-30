@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "amstar",
+    "name": "Amstar",
+    "mag_id": 24,
+    "pages": 4,
+    "issues": 50,
+    "listed_gib": 1.23
+  },
+  {
+    "slug": "amstrad-100",
+    "name": "Amstrad 100%",
+    "mag_id": 23,
+    "pages": 4,
+    "issues": 49,
+    "listed_gib": 2.69
+  },
+  {
+    "slug": "amstrad-magazine",
+    "name": "Amstrad Magazine",
+    "mag_id": 21,
+    "pages": 3,
+    "issues": 31,
+    "listed_gib": 3.93
+  },
+  {
+    "slug": "am-mag",
+    "name": "Am Mag",
+    "mag_id": 25,
+    "pages": 3,
+    "issues": 22,
+    "listed_gib": 1.02
+  },
+  {
+    "slug": "atari-1st",
+    "name": "Atari 1ST",
+    "mag_id": 4,
+    "pages": 2,
+    "issues": 18,
+    "listed_gib": 0.53
+  },
+  {
+    "slug": "atari-magazine",
+    "name": "Atari Magazine",
+    "mag_id": 5,
+    "pages": 4,
+    "issues": 53,
+    "listed_gib": 1.86
+  },
+  {
+    "slug": "cpc",
+    "name": "CPC",
+    "mag_id": 17,
+    "pages": 3,
+    "issues": 60,
+    "listed_gib": 1.75
+  },
+  {
+    "slug": "gen-4",
+    "name": "Génération 4",
+    "mag_id": 27,
+    "pages": 13,
+    "issues": 295,
+    "listed_gib": 79.33
+  },
+  {
+    "slug": "joystick",
+    "name": "Joystick",
+    "mag_id": 30,
+    "pages": 16,
+    "issues": 442,
+    "listed_gib": 175.96
+  },
+  {
+    "slug": "micronews",
+    "name": "Micronews",
+    "mag_id": 8,
+    "pages": 4,
+    "issues": 50,
+    "listed_gib": 4.28
+  }
+]

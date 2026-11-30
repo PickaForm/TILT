@@ -1,0 +1,602 @@
+[
+  {
+    "id": "792",
+    "title": "Numéro 01 - Septembre 1986",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=792&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero01.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=792",
+    "size_mb_listed": 25.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero01.zip"
+    ]
+  },
+  {
+    "id": "112",
+    "title": "Numéro 02 - Octobre 1986",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=112&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero02.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=112",
+    "size_mb_listed": 20.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero02.zip"
+    ]
+  },
+  {
+    "id": "793",
+    "title": "Numéro 03 - Novembre 1986",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=793&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero03.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=793",
+    "size_mb_listed": 24.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero03.zip"
+    ]
+  },
+  {
+    "id": "794",
+    "title": "Numéro 04 - Décembre 1986",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=794&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero04.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=794",
+    "size_mb_listed": 25.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero04.zip"
+    ]
+  },
+  {
+    "id": "795",
+    "title": "Numéro 05 - Janvier 1987",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=795&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero05.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=795",
+    "size_mb_listed": 25.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero05.zip"
+    ]
+  },
+  {
+    "id": "796",
+    "title": "Numéro 06 - Février/Mars 1987",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=796&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero06.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=796",
+    "size_mb_listed": 18.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero06.zip"
+    ]
+  },
+  {
+    "id": "797",
+    "title": "Numéro 07 - Mars/Avril 1987",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=797&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero07.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=797",
+    "size_mb_listed": 24.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero07.zip"
+    ]
+  },
+  {
+    "id": "113",
+    "title": "Numéro 08 - Avril/Mai 1987",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=113&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero08.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=113",
+    "size_mb_listed": 7.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero08.zip"
+    ]
+  },
+  {
+    "id": "114",
+    "title": "Numéro 09 - Mai/Juin 1987",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=114&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero09.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=114",
+    "size_mb_listed": 7.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero09.zip"
+    ]
+  },
+  {
+    "id": "115",
+    "title": "Numéro 10 - Juin/Juillet 1987",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=115&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero10.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=115",
+    "size_mb_listed": 26.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero10.zip"
+    ]
+  },
+  {
+    "id": "116",
+    "title": "Numéro 11 - Juillet/Août 1987",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=116&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero11.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=116",
+    "size_mb_listed": 8.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero11.zip"
+    ]
+  },
+  {
+    "id": "117",
+    "title": "Numéro 12 - Août/Septembre 1987",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=117&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero12.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=117",
+    "size_mb_listed": 17.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero12.zip"
+    ]
+  },
+  {
+    "id": "118",
+    "title": "Numéro 13 - Septembre/Octobre 1987",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=118&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero13.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=118",
+    "size_mb_listed": 18.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero13.zip"
+    ]
+  },
+  {
+    "id": "119",
+    "title": "Numéro 14 - Octobre/Novembre 1987",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=119&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero14.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=119",
+    "size_mb_listed": 18.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero14.zip"
+    ]
+  },
+  {
+    "id": "120",
+    "title": "Numéro 15 - Novembre/Décembre 1987",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=120&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero15.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=120",
+    "size_mb_listed": 9.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero15.zip"
+    ]
+  },
+  {
+    "id": "121",
+    "title": "Numéro 16 - Décembre 1987/Janvier 1988",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=121&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero16.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=121",
+    "size_mb_listed": 27.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero16.zip"
+    ]
+  },
+  {
+    "id": "122",
+    "title": "Numéro 17 - Janvier/Février 1988",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=122&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero17.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=122",
+    "size_mb_listed": 23.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero17.zip"
+    ]
+  },
+  {
+    "id": "123",
+    "title": "Numéro 18 - Février/Mars 1988",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=123&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero18.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=123",
+    "size_mb_listed": 28.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero18.zip"
+    ]
+  },
+  {
+    "id": "124",
+    "title": "Numéro 19 - Mars/Avril 1988",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=124&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero19.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=124",
+    "size_mb_listed": 20.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero19.zip"
+    ]
+  },
+  {
+    "id": "125",
+    "title": "Numéro 20 - Avril/Mai 1988",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=125&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero20.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=125",
+    "size_mb_listed": 29.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero20.zip"
+    ]
+  },
+  {
+    "id": "126",
+    "title": "Numéro 21 - Mai/Juin 1988",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=126&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero21.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=126",
+    "size_mb_listed": 20.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero21.zip"
+    ]
+  },
+  {
+    "id": "127",
+    "title": "Numéro 22 - Juin/Juillet 1988",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=127&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero22.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=127",
+    "size_mb_listed": 12.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero22.zip"
+    ]
+  },
+  {
+    "id": "128",
+    "title": "Numéro 23 - Juillet/Août 1988",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=128&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero23.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=128",
+    "size_mb_listed": 27.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero23.zip"
+    ]
+  },
+  {
+    "id": "129",
+    "title": "Numéro 24 - Août/Septembre 1988",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=129&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero24.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=129",
+    "size_mb_listed": 17.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero24.zip"
+    ]
+  },
+  {
+    "id": "130",
+    "title": "Numéro 25 - Septembre/Octobre 1988",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=130&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero25.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=130",
+    "size_mb_listed": 36.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero25.zip"
+    ]
+  },
+  {
+    "id": "131",
+    "title": "Numéro 26 - octobre/novembre 1988",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=131&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero26.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=131",
+    "size_mb_listed": 45.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero26.zip"
+    ]
+  },
+  {
+    "id": "134",
+    "title": "Numéro 27 - Novembre/Décembre 1988",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=134&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero27.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=134",
+    "size_mb_listed": 42.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero27.zip"
+    ]
+  },
+  {
+    "id": "135",
+    "title": "Numéro 28 - Décembre/Janvier 1988",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=135&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero28.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=135",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero28.zip"
+    ]
+  },
+  {
+    "id": "136",
+    "title": "Numéro 29 - Janvier/Février 1989",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=136&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero29.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=136",
+    "size_mb_listed": 17.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero29.zip"
+    ]
+  },
+  {
+    "id": "137",
+    "title": "Numéro 30 - Février/Mars 1989",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=137&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero30.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=137",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero30.zip"
+    ]
+  },
+  {
+    "id": "138",
+    "title": "Numéro 31 - Mars/Avril 1989",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=138&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero31.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=138",
+    "size_mb_listed": 41.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero31.zip"
+    ]
+  },
+  {
+    "id": "139",
+    "title": "Numéro 32 - Avril/Mai 1989",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=139&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero32.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=139",
+    "size_mb_listed": 10.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero32.zip"
+    ]
+  },
+  {
+    "id": "140",
+    "title": "Numéro 33 - Mai 1989",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=140&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero33.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=140",
+    "size_mb_listed": 41.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero33.zip"
+    ]
+  },
+  {
+    "id": "141",
+    "title": "Numéro 34 - Juin 1989",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=141&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero34.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=141",
+    "size_mb_listed": 40.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero34.zip"
+    ]
+  },
+  {
+    "id": "142",
+    "title": "Numéro 35 - Juillet 1989",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=142&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero35.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=142",
+    "size_mb_listed": 42.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero35.zip"
+    ]
+  },
+  {
+    "id": "143",
+    "title": "Numéro 36 - Août 1989",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=143&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero36.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=143",
+    "size_mb_listed": 38.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero36.zip"
+    ]
+  },
+  {
+    "id": "144",
+    "title": "Numéro 37 - Septembre 1989",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=144&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero37.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=144",
+    "size_mb_listed": 33.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero37.zip"
+    ]
+  },
+  {
+    "id": "145",
+    "title": "Numéro 38 - Octobre 1989",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=145&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero38.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=145",
+    "size_mb_listed": 39.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero38.zip"
+    ]
+  },
+  {
+    "id": "146",
+    "title": "Numéro 39 - Novembre 1989",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=146&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero39.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=146",
+    "size_mb_listed": 37.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero39.zip"
+    ]
+  },
+  {
+    "id": "147",
+    "title": "Numéro 40 - Décembre 1989",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=147&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero40.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=147",
+    "size_mb_listed": 40.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero40.zip"
+    ]
+  },
+  {
+    "id": "148",
+    "title": "Numéro 41 - Janvier 1990",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=148&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero41.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=148",
+    "size_mb_listed": 38.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero41.zip"
+    ]
+  },
+  {
+    "id": "149",
+    "title": "Numéro 42 - Février 1990",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=149&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero42.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=149",
+    "size_mb_listed": 11.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero42.zip"
+    ]
+  },
+  {
+    "id": "150",
+    "title": "Numéro 43 - Mars 1990",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=150&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero43.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=150",
+    "size_mb_listed": 12.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero43.zip"
+    ]
+  },
+  {
+    "id": "151",
+    "title": "Numéro 44 - Avril 1990",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=151&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero44.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=151",
+    "size_mb_listed": 8.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero44.zip"
+    ]
+  },
+  {
+    "id": "152",
+    "title": "Numéro 45 - mai 1990",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=152&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero45.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=152",
+    "size_mb_listed": 8.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero45.zip"
+    ]
+  },
+  {
+    "id": "153",
+    "title": "Numéro 46 - Juin 1990",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=153&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero46.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=153",
+    "size_mb_listed": 36.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero46.zip"
+    ]
+  },
+  {
+    "id": "154",
+    "title": "Numéro 47 - Juillet 1990",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=154&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero47.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=154",
+    "size_mb_listed": 17.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero47.zip"
+    ]
+  },
+  {
+    "id": "155",
+    "title": "Numéro 48 - Août 1990",
+    "listing_page": 3,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=155&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero48.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=155",
+    "size_mb_listed": 29.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero48.zip"
+    ]
+  },
+  {
+    "id": "3641",
+    "title": "Numéro 49 - Septembre 1990",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=3641&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero49.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=3641",
+    "size_mb_listed": 28.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero49.zip"
+    ]
+  },
+  {
+    "id": "3675",
+    "title": "Numéro 50 - Octobre 1990",
+    "listing_page": 4,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=24&num=3675&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Amstar/amstar_numero50.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=3675",
+    "size_mb_listed": 28.0,
+    "archive_urls": [
+      "https://download.abandonware.org/magazines/Amstar/amstar_numero50.zip"
+    ]
+  }
+]
