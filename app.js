@@ -11,9 +11,14 @@
   const app = document.getElementById('app');
   const favoritesKey = 'magazine-favorites-v1';
   const favorites = new Map();
+  let favoritesObserver = null;
+  let homeVersion = 0;
   let activeViewer = null;
   let currentRoute = null;
   let lastIssueSlug = null;
+  let openedFromFavorites = null;
+  let returnToFavoriteGroup = null;
+  let homeNotice = null;
 
   const routeFor = (collection, issue, page = 1) =>
     `#/${collection.slug}/${issue.slug}/p/${page}`;
@@ -69,6 +74,9 @@
   }
 
   function mount(type) {
+    homeVersion++;
+    favoritesObserver?.disconnect();
+    favoritesObserver = null;
     document.documentElement.dataset.page = type;
     document.body.className = `${type}-page`;
     app.replaceChildren(document.getElementById(`${type}-template`).content.cloneNode(true));
@@ -76,6 +84,7 @@
 
   function renderHome() {
     mount('home');
+    const version = homeVersion;
     document.title = 'Archives de la presse jeu vidéo';
     document.getElementById('magazine-count').textContent = `${collections.length} revues`;
 
@@ -94,6 +103,7 @@
     });
 
     const grid = document.getElementById('magazine-grid');
+    const priorityCovers = [];
     collections.forEach((collection, index) => {
       const card = document.createElement('a');
       card.className = 'magazine-card';
@@ -102,10 +112,14 @@
       const art = document.createElement('div');
       art.className = 'magazine-art';
       const image = document.createElement('img');
-      image.src = collection.cover;
       image.alt = `Couverture de ${collection.name}`;
       image.loading = index < 4 ? 'eager' : 'lazy';
+      if (index < 4) {
+        image.fetchPriority = 'high';
+        priorityCovers.push(image);
+      }
       image.referrerPolicy = 'no-referrer';
+      image.src = collection.cover;
       art.append(image);
       const details = document.createElement('div');
       details.className = 'magazine-details';
@@ -121,7 +135,60 @@
       grid.append(card);
     });
     renderHomeFavorites();
-    scrollTo(0, 0);
+    const target = returnToFavoriteGroup && document.getElementById(`favorite-group-${returnToFavoriteGroup}`);
+    returnToFavoriteGroup = null;
+    if (target) target.scrollIntoView({block: 'start'});
+    else scrollTo(0, 0);
+    scheduleFavoriteImages(priorityCovers, version, Boolean(target));
+    if (homeNotice) {
+      const notice = document.createElement('div');
+      notice.className = 'home-notice';
+      notice.setAttribute('role', 'status');
+      notice.textContent = homeNotice;
+      app.append(notice);
+      homeNotice = null;
+      setTimeout(() => notice.remove(), 2400);
+    }
+  }
+
+  function scheduleFavoriteImages(priorityCovers, version, immediate = false) {
+    const start = () => {
+      if (version !== homeVersion) return;
+      const images = document.querySelectorAll('#favorites-groups img[data-src]');
+      if (!images.length) return;
+      const load = image => {
+        image.src = image.dataset.src;
+        delete image.dataset.src;
+      };
+      if (!('IntersectionObserver' in window)) {
+        images.forEach(load);
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        if (version !== homeVersion) return;
+        for (const entry of entries) {
+          if (!entry.isIntersecting || !entry.target.dataset.src) continue;
+          observer.unobserve(entry.target);
+          load(entry.target);
+        }
+      }, {rootMargin: '150px 0px'});
+      favoritesObserver = observer;
+      images.forEach(image => observer.observe(image));
+    };
+    if (immediate) {
+      start();
+      return;
+    }
+    const ready = priorityCovers.map(image => new Promise(resolve => {
+      if (image.complete) return resolve();
+      image.addEventListener('load', resolve, {once: true});
+      image.addEventListener('error', resolve, {once: true});
+    }));
+    Promise.race([Promise.all(ready), new Promise(resolve => setTimeout(resolve, 1500))])
+      .then(() => {
+        if ('requestIdleCallback' in window) requestIdleCallback(start, {timeout: 1000});
+        else setTimeout(start, 0);
+      });
   }
 
   function renderHomeFavorites() {
@@ -137,6 +204,7 @@
       total += saved.length;
       const group = document.createElement('section');
       group.className = 'favorite-group';
+      group.id = `favorite-group-${collection.slug}`;
       const heading = document.createElement('div');
       heading.className = 'favorite-group-heading';
       const title = document.createElement('h3');
@@ -151,16 +219,21 @@
         card.className = 'favorite-card';
         card.href = routeFor(collection, issue, number);
         card.setAttribute('aria-label', `${collection.name} ${issue.label}, page ${pageLabel(issue, number)}`);
+        card.addEventListener('click', event => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          openedFromFavorites = {collectionSlug: collection.slug, issueSlug: issue.slug, number};
+        });
         const thumb = document.createElement('span');
         thumb.className = 'favorite-thumb';
         const scan = scanFor(issue, number);
         if (scan) {
           if (scan.side) thumb.classList.add(`favorite-thumb-${scan.side}`);
           const image = document.createElement('img');
-          image.src = scan.src;
+          image.dataset.src = scan.src;
           image.alt = '';
           image.loading = 'lazy';
           image.decoding = 'async';
+          image.fetchPriority = 'low';
           image.referrerPolicy = 'no-referrer';
           thumb.append(image);
         } else {
@@ -226,11 +299,12 @@
     yearFilter.value = state.year;
 
     function coverCard(issue) {
+      const hasFavorites = Boolean(favorites.get(issueKey(collection, issue))?.size);
       const link = document.createElement('a');
       link.className = 'cover-card';
       link.href = routeFor(collection, issue);
       link.id = `issue-${issue.slug}`;
-      link.setAttribute('aria-label', `${collection.name} ${issue.label}, ${issue.date}`);
+      link.setAttribute('aria-label', `${collection.name} ${issue.label}, ${issue.date}${hasFavorites ? ', avec favoris' : ''}`);
       link.addEventListener('click', () => galleryScroll.set(collection.slug, scrollY));
       const artwork = document.createElement('div');
       artwork.className = 'cover-artwork';
@@ -242,11 +316,21 @@
       artwork.append(image);
       const info = document.createElement('div');
       info.className = 'cover-info';
+      const heading = document.createElement('span');
+      heading.className = 'cover-heading';
       const label = document.createElement('strong');
       label.textContent = issue.label;
+      heading.append(label);
+      if (hasFavorites) {
+        const star = document.createElement('span');
+        star.className = 'cover-favorite-star';
+        star.textContent = '★';
+        star.setAttribute('aria-hidden', 'true');
+        heading.append(star);
+      }
       const date = document.createElement('span');
       date.textContent = issue.date;
-      info.append(label, date);
+      info.append(heading, date);
       link.append(artwork, info);
       return link;
     }
@@ -333,7 +417,9 @@
     if (lastPage > 1) views.push([lastPage]);
     let viewIndex = views.findIndex(pages => pages.includes(requestedPage));
     if (viewIndex < 0) viewIndex = 0;
-    let focusedPage = null;
+    let focusedPage = openedFromFavorites?.collectionSlug === collection.slug &&
+      openedFromFavorites?.issueSlug === issue.slug && openedFromFavorites.number === requestedPage
+      ? requestedPage : null;
     let favoritesMode = false;
     let toastTimer;
     const indexButtons = [];
@@ -470,6 +556,14 @@
       const removing = pages.every(number => savedPages.has(number));
       pages.forEach(number => removing ? savedPages.delete(number) : savedPages.add(number));
       const persisted = saveFavorites();
+      if (removing && openedFromFavorites?.collectionSlug === collection.slug &&
+          openedFromFavorites?.issueSlug === issue.slug && pages.includes(openedFromFavorites.number)) {
+        returnToFavoriteGroup = collection.slug;
+        homeNotice = pages.length === 1 ? 'Page retirée de vos favoris' : 'Pages retirées de vos favoris';
+        openedFromFavorites = null;
+        location.hash = '#/';
+        return;
+      }
       if (favoritesMode) {
         focusedPage = null;
         const available = favoriteViews();
@@ -580,6 +674,8 @@
 
   function renderRoute() {
     const nextRoute = parseRoute();
+    if (nextRoute.type !== 'viewer' || openedFromFavorites?.collectionSlug !== nextRoute.collection.slug ||
+        openedFromFavorites?.issueSlug !== nextRoute.issue.slug) openedFromFavorites = null;
     if (currentRoute?.type === 'viewer' && nextRoute.type === 'gallery' &&
         currentRoute.collection.slug === nextRoute.collection.slug) {
       lastIssueSlug = currentRoute.issue.slug;

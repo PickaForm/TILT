@@ -24,6 +24,10 @@ Les flèches gauche et droite tournent les pages ; **Échap** revient à la gale
 
 Dans le lecteur, **Espace** ou le bouton ☆ ajoute les pages visibles aux favoris ; une seconde activation les retire. Le bouton « Afficher les favoris » parcourt uniquement les pages enregistrées. Les favoris apparaissent aussi sur l’accueil, regroupés par revue. Ils sont conservés dans le stockage local du navigateur utilisé, sans compte ni synchronisation entre appareils.
 
+Une page ouverte depuis « Vos favoris » s’affiche seule. Si elle est retirée des favoris, le lecteur revient au groupe de sa revue sur l’accueil ; si le groupe disparaît, l’accueil revient en haut.
+
+Sur l’accueil, les couvertures des revues visibles sont prioritaires. Les vignettes des pages favorites ne commencent à charger que lorsqu’elles approchent de l’écran, avec une priorité réseau basse.
+
 Les couvertures et scans sont chargés directement depuis le site source : une connexion internet est nécessaire. Le projet ne contient aucune image ni archive ZIP locale. Les sections CD-ROM de Génération 4, Joystick et Amiga News ne figurent pas dans les galeries.
 
 Pour contrôler le fichier consolidé :
