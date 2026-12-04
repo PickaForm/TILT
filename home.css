@@ -39,12 +39,18 @@ button{font:inherit}
 .favorites-tool-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .favorites-message{margin:0 0 16px;color:var(--intro);font-size:12px;line-height:1.5}
 .favorites-message[hidden]{display:none}
-.favorite-group{border-top:1px solid var(--line);padding:24px 0 30px;scroll-margin-top:24px}
+.favorite-group{border-top:1px solid var(--line);scroll-margin-top:24px}
 .home-notice{position:fixed;z-index:20;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:12px 18px;background:var(--text);color:var(--bg);box-shadow:0 10px 28px var(--shadow);font-size:13px;text-align:center;pointer-events:none}
-.favorite-group-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px}
-.favorite-group-heading h3{font-size:20px;letter-spacing:-.04em;margin:0}
+.favorite-group-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;position:relative;padding:24px 36px 24px 0;list-style:none;cursor:pointer}
+.favorite-group-heading::-webkit-details-marker{display:none}
+.favorite-group-heading::after{content:"";position:absolute;right:9px;top:50%;width:9px;height:9px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-65%) rotate(45deg);transition:transform .18s ease}
+.favorite-group[open]>.favorite-group-heading::after{transform:translateY(-30%) rotate(225deg)}
+.favorite-group-heading:hover .favorite-group-name{color:var(--accent)}
+.favorite-group-heading:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.favorite-group[open]>.favorite-group-heading{padding-bottom:20px}
+.favorite-group-heading .favorite-group-name{font-size:20px;letter-spacing:-.04em;font-weight:700;color:var(--text)}
 .favorite-group-heading span{font-size:12px;color:var(--muted)}
-.favorite-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.favorite-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;padding-bottom:30px}
 .favorite-card{display:block;min-width:0;padding:13px;border:1px solid var(--line);color:var(--text);text-decoration:none;background:var(--bg);transition:background .2s ease,transform .2s ease}
 .favorite-card:hover,.favorite-card:focus-visible{background:var(--card-hover);transform:translateY(-3px)}
 .favorite-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

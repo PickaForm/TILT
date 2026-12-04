@@ -14,10 +14,10 @@
       document.documentElement.dataset.theme = 'light';
     }
   </script>
-  <link rel="stylesheet" href="home.css?v=20261204-3">
-  <link rel="stylesheet" href="magazine.css?v=20261204-5">
+  <link rel="stylesheet" href="home.css?v=20261204-4">
+  <link rel="stylesheet" href="magazine.css?v=20261204-6">
   <script src="data.js" defer></script>
-  <script src="app.js?v=20261204-7" defer></script>
+  <script src="app.js?v=20261204-9" defer></script>
 </head>
 <body class="home-page">
   <div id="app"></div>
@@ -42,6 +42,8 @@
         <div class="section-heading"><h2 id="favorites-heading">Vos favoris</h2>
           <div class="favorites-tools">
             <span id="favorites-count"></span>
+            <button id="expand-favorites" class="favorites-tool-button" type="button">Tout déplier</button>
+            <button id="collapse-favorites" class="favorites-tool-button" type="button">Tout replier</button>
             <button id="export-favorites" class="favorites-tool-button" type="button">Exporter JSON</button>
             <button id="import-favorites" class="favorites-tool-button" type="button" title="Ajouter les favoris d’un fichier sans effacer les favoris actuels">Importer JSON</button>
             <input id="favorites-file" type="file" accept=".json,application/json" aria-label="Choisir un fichier JSON de favoris" hidden>
