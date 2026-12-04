@@ -14,13 +14,15 @@ Puis ouvrir `http://localhost:8000/`.
 
 - `index.html` : unique page HTML, avec les modèles de l’accueil, de la galerie et du lecteur.
 - `data.js` : catalogue et pages des 1 089 numéros, notes de scan et liens vers les images.
-- `app.js` : navigation, filtres, mode clair/sombre et lecteur.
+- `app.js` : navigation, filtres, mode clair/sombre, favoris et lecteur.
 - `home.css`, `magazine.css`, `favicon.svg` : présentation.
 - `source/` : métadonnées compactes collectées auprès d’[Abandonware Magazines](https://www.abandonware-magazines.org/). Elles ne sont pas chargées par le site.
 
 Les URL après le `#` permettent d’ouvrir directement une revue ou un numéro, même sur un hébergement statique sans configuration particulière. Exemple : `index.html#/tilt/001/p/2`.
 
 Les flèches gauche et droite tournent les pages ; **Échap** revient à la galerie. L’index permet d’atteindre une page et signale les scans absents. La couverture et la dernière page sont seules ; les pages intérieures sont présentées en vis-à-vis. Un clic agrandit une page.
+
+Dans le lecteur, **Espace** ou le bouton ☆ ajoute les pages visibles aux favoris ; une seconde activation les retire. Le bouton « Afficher les favoris » parcourt uniquement les pages enregistrées. Les favoris apparaissent aussi sur l’accueil, regroupés par revue. Ils sont conservés dans le stockage local du navigateur utilisé, sans compte ni synchronisation entre appareils.
 
 Les couvertures et scans sont chargés directement depuis le site source : une connexion internet est nécessaire. Le projet ne contient aucune image ni archive ZIP locale. Les sections CD-ROM de Génération 4, Joystick et Amiga News ne figurent pas dans les galeries.
 

@@ -9,12 +9,50 @@
   const galleryState = new Map();
   const galleryScroll = new Map();
   const app = document.getElementById('app');
+  const favoritesKey = 'magazine-favorites-v1';
+  const favorites = new Map();
   let activeViewer = null;
   let currentRoute = null;
   let lastIssueSlug = null;
 
   const routeFor = (collection, issue, page = 1) =>
     `#/${collection.slug}/${issue.slug}/p/${page}`;
+  const issueKey = (collection, issue) => `${collection.slug}/${issue.slug}`;
+  const pageLabel = (issue, number) => issue.pageLabels?.[String(number)] || String(number);
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(favoritesKey) || '{}');
+    for (const [key, pages] of Object.entries(stored)) {
+      const [collectionSlug, issueSlug] = key.split('/');
+      const issue = issueMaps.get(collectionSlug)?.get(issueSlug);
+      if (!issue || !Array.isArray(pages)) continue;
+      const valid = pages.filter(number => Number.isInteger(number) && number >= 1 && number <= issue.pages.length);
+      if (valid.length) favorites.set(key, new Set(valid));
+    }
+  } catch {}
+
+  function saveFavorites() {
+    const stored = {};
+    for (const [key, pages] of favorites) {
+      if (pages.size) stored[key] = [...pages].sort((a, b) => a - b);
+    }
+    try {
+      localStorage.setItem(favoritesKey, JSON.stringify(stored));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function scanFor(issue, number) {
+    const encoded = issue.pages[number - 1];
+    if (!Number.isInteger(encoded)) return null;
+    const file = issue.files[Math.floor(encoded / 3)];
+    return {
+      src: file.startsWith('https://') ? file : issue.base + file,
+      side: [null, 'left', 'right'][encoded % 3],
+    };
+  }
 
   function parseRoute() {
     const parts = location.hash.slice(1).replace(/^\/+/, '').split('/').filter(Boolean);
@@ -82,7 +120,73 @@
       card.append(art, details);
       grid.append(card);
     });
+    renderHomeFavorites();
     scrollTo(0, 0);
+  }
+
+  function renderHomeFavorites() {
+    const groups = document.getElementById('favorites-groups');
+    let total = 0;
+    for (const collection of collections) {
+      const saved = [];
+      for (const issue of collection.issues) {
+        const pages = favorites.get(issueKey(collection, issue));
+        if (pages) for (const number of [...pages].sort((a, b) => a - b)) saved.push({issue, number});
+      }
+      if (!saved.length) continue;
+      total += saved.length;
+      const group = document.createElement('section');
+      group.className = 'favorite-group';
+      const heading = document.createElement('div');
+      heading.className = 'favorite-group-heading';
+      const title = document.createElement('h3');
+      title.textContent = collection.name;
+      const count = document.createElement('span');
+      count.textContent = `${saved.length} ${saved.length === 1 ? 'page' : 'pages'}`;
+      heading.append(title, count);
+      const cards = document.createElement('div');
+      cards.className = 'favorite-pages';
+      for (const {issue, number} of saved) {
+        const card = document.createElement('a');
+        card.className = 'favorite-card';
+        card.href = routeFor(collection, issue, number);
+        card.setAttribute('aria-label', `${collection.name} ${issue.label}, page ${pageLabel(issue, number)}`);
+        const thumb = document.createElement('span');
+        thumb.className = 'favorite-thumb';
+        const scan = scanFor(issue, number);
+        if (scan) {
+          if (scan.side) thumb.classList.add(`favorite-thumb-${scan.side}`);
+          const image = document.createElement('img');
+          image.src = scan.src;
+          image.alt = '';
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          image.referrerPolicy = 'no-referrer';
+          thumb.append(image);
+        } else {
+          thumb.classList.add('favorite-thumb-missing');
+          thumb.textContent = 'Page manquante';
+        }
+        const meta = document.createElement('span');
+        meta.className = 'favorite-meta';
+        const label = document.createElement('strong');
+        label.textContent = `${issue.label} · page ${pageLabel(issue, number)}`;
+        const date = document.createElement('span');
+        date.textContent = issue.date;
+        meta.append(label, date);
+        card.append(thumb, meta);
+        cards.append(card);
+      }
+      group.append(heading, cards);
+      groups.append(group);
+    }
+    document.getElementById('favorites-count').textContent = `${total} ${total === 1 ? 'page' : 'pages'}`;
+    if (!total) {
+      const empty = document.createElement('p');
+      empty.className = 'favorite-empty';
+      empty.textContent = 'Aucune page enregistrée pour le moment. Dans un magazine, appuyez sur Espace ou sur ☆ pour en ajouter.';
+      groups.append(empty);
+    }
   }
 
   function renderGallery(collection) {
@@ -198,6 +302,9 @@
     const lastPage = issue.pages.length;
     const scanCount = issue.pages.reduce((total, page) => total + (page !== null), 0);
     const missingCount = lastPage - scanCount;
+    const key = issueKey(collection, issue);
+    const savedPages = favorites.get(key) || new Set();
+    favorites.set(key, savedPages);
     document.title = `${magazine} ${issue.label} — ${issue.date}`;
     document.getElementById('issue-label').textContent = `${magazine.toUpperCase()} ${issue.label}`;
     document.getElementById('issue-date').textContent = issue.date;
@@ -209,6 +316,15 @@
     const previous = document.getElementById('previous');
     const next = document.getElementById('next');
     const indexButton = document.getElementById('index-button');
+    const indexLabelFull = document.getElementById('index-label-full');
+    const indexLabelShort = document.getElementById('index-label-short');
+    const favoriteButton = document.getElementById('favorite-button');
+    const favoriteButtonStar = favoriteButton.querySelector('.favorite-button-star');
+    const favoriteButtonText = favoriteButton.querySelector('.favorite-button-text');
+    const favoritesModeButton = document.getElementById('favorites-mode-button');
+    const modeLabelFull = favoritesModeButton.querySelector('.mode-label-full');
+    const modeLabelShort = favoritesModeButton.querySelector('.mode-label-short');
+    const toast = document.getElementById('favorite-toast');
     const panel = document.getElementById('index-panel');
     const panelBody = document.getElementById('panel-body');
     const closePanel = document.getElementById('close-panel');
@@ -218,17 +334,14 @@
     let viewIndex = views.findIndex(pages => pages.includes(requestedPage));
     if (viewIndex < 0) viewIndex = 0;
     let focusedPage = null;
-    const pageLabel = number => issue.pageLabels?.[String(number)] || String(number);
-
-    function scanFor(number) {
-      const encoded = issue.pages[number - 1];
-      if (encoded === null) return null;
-      const file = issue.files[Math.floor(encoded / 3)];
-      return {
-        src: file.startsWith('https://') ? file : issue.base + file,
-        side: [null, 'left', 'right'][encoded % 3],
-      };
-    }
+    let favoritesMode = false;
+    let toastTimer;
+    const indexButtons = [];
+    const issueScan = number => scanFor(issue, number);
+    const favoriteViews = () => views.map((pages, index) =>
+      pages.some(number => savedPages.has(number)) ? index : -1).filter(index => index >= 0);
+    const visiblePages = () => focusedPage ? [focusedPage] :
+      favoritesMode ? views[viewIndex].filter(number => savedPages.has(number)) : views[viewIndex];
 
     function fitPages() {
       const leaves = [...stage.querySelectorAll('.leaf')];
@@ -244,7 +357,7 @@
     }
 
     function pageElement(number) {
-      const scan = scanFor(number);
+      const scan = issueScan(number);
       const leaf = document.createElement('div');
       leaf.className = 'leaf';
       leaf.dataset.ratio = '0.73';
@@ -280,9 +393,10 @@
     }
 
     function preload(index) {
-      if (index < 0 || index >= views.length) return;
-      views[index].forEach(number => {
-        const scan = scanFor(number);
+      if (!Number.isInteger(index) || index < 0 || index >= views.length) return;
+      const pages = favoritesMode ? views[index].filter(number => savedPages.has(number)) : views[index];
+      pages.forEach(number => {
+        const scan = issueScan(number);
         if (scan) {
           const image = new Image();
           image.referrerPolicy = 'no-referrer';
@@ -292,25 +406,93 @@
     }
 
     function renderPages() {
-      const pages = focusedPage ? [focusedPage] : views[viewIndex];
+      const pages = visiblePages();
       stage.replaceChildren(...pages.map(pageElement));
       stage.classList.toggle('single', pages.length === 1);
       stage.classList.toggle('focused', focusedPage !== null);
       stage.classList.toggle('spread', pages.length === 2);
       fitPages();
       progress.textContent = pages.length === 1
-        ? `Page ${pageLabel(pages[0])} / ${lastPage}`
-        : `Pages ${pageLabel(pages[0])}–${pageLabel(pages[1])} / ${lastPage}`;
-      previous.disabled = viewIndex === 0;
-      next.disabled = viewIndex === views.length - 1;
+        ? `Page ${pageLabel(issue, pages[0])} / ${lastPage}`
+        : `Pages ${pageLabel(issue, pages[0])}–${pageLabel(issue, pages[1])} / ${lastPage}`;
+      const available = favoritesMode ? favoriteViews() : views.map((_, index) => index);
+      const position = available.indexOf(viewIndex);
+      previous.disabled = position <= 0;
+      next.disabled = position >= available.length - 1;
       history.replaceState(null, '', routeFor(collection, issue, views[viewIndex][0]));
-      preload(viewIndex + 1);
-      preload(viewIndex - 1);
+      preload(available[position + 1]);
+      preload(available[position - 1]);
+      syncFavoritesUI();
     }
 
     function go(delta) {
       if (focusedPage !== null) focusedPage = null;
-      viewIndex = Math.max(0, Math.min(views.length - 1, viewIndex + delta));
+      if (favoritesMode) {
+        const available = favoriteViews();
+        const position = available.indexOf(viewIndex);
+        viewIndex = available[Math.max(0, Math.min(available.length - 1, position + delta))];
+      } else {
+        viewIndex = Math.max(0, Math.min(views.length - 1, viewIndex + delta));
+      }
+      renderPages();
+    }
+
+    function syncFavoritesUI() {
+      const count = savedPages.size;
+      const indexText = `Index des pages - Manquantes : ${missingCount} - Favoris : ${count}`;
+      indexLabelFull.textContent = indexText;
+      indexLabelShort.textContent = `Index · M ${missingCount} · ★ ${count}`;
+      indexButton.setAttribute('aria-label', indexText);
+      favoritesModeButton.hidden = count === 0;
+      favoritesModeButton.setAttribute('aria-pressed', String(favoritesMode));
+      modeLabelFull.textContent = favoritesMode ? 'Afficher toutes les pages' : 'Afficher les favoris';
+      modeLabelShort.textContent = favoritesMode ? 'Toutes' : 'Favoris';
+      const pages = visiblePages();
+      const selected = pages.length > 0 && pages.every(number => savedPages.has(number));
+      const action = selected ? 'Retirer des favoris' : 'Ajouter aux favoris';
+      favoriteButton.setAttribute('aria-pressed', String(selected));
+      favoriteButton.setAttribute('aria-label', action);
+      favoriteButton.title = `${action} (Espace)`;
+      favoriteButtonStar.textContent = selected ? '★' : '☆';
+      favoriteButtonText.textContent = action;
+      indexButtons.forEach((button, index) => {
+        const number = index + 1;
+        const saved = savedPages.has(number);
+        const description = `Page ${pageLabel(issue, number)}${issueScan(number) ? '' : ' manquante'}${saved ? ', favorite' : ''}`;
+        button.classList.toggle('favorite', saved);
+        button.title = description;
+        button.setAttribute('aria-label', description);
+      });
+    }
+
+    function toggleFavorite() {
+      const pages = visiblePages();
+      const removing = pages.every(number => savedPages.has(number));
+      pages.forEach(number => removing ? savedPages.delete(number) : savedPages.add(number));
+      const persisted = saveFavorites();
+      if (favoritesMode) {
+        focusedPage = null;
+        const available = favoriteViews();
+        if (!available.length) favoritesMode = false;
+        else if (!available.includes(viewIndex)) {
+          viewIndex = available.find(index => index > viewIndex) ?? available[available.length - 1];
+        }
+      }
+      renderPages();
+      const subject = pages.length === 1 ? 'Page' : 'Pages';
+      toast.textContent = `${subject} ${removing ? 'retirée' : 'ajoutée'}${pages.length === 1 ? '' : 's'} ${removing ? 'de vos favoris' : 'à vos favoris'}${persisted ? '' : ' pour cette session'}`;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2400);
+    }
+
+    function toggleFavoritesMode() {
+      if (!savedPages.size) return;
+      favoritesMode = !favoritesMode;
+      focusedPage = null;
+      if (favoritesMode && !favoriteViews().includes(viewIndex)) {
+        viewIndex = favoriteViews().find(index => index > viewIndex) ?? favoriteViews()[0];
+      }
       renderPages();
     }
 
@@ -327,8 +509,6 @@
     }
 
     function buildIndex() {
-      indexButton.textContent = missingCount
-        ? `Pages manquantes · ${missingCount}` : 'Index des pages';
       const heading = document.createElement('p');
       heading.className = 'panel-intro';
       heading.textContent = `${scanCount} pages numérisées sur ${lastPage}. Sélectionnez une page pour y accéder.`;
@@ -337,15 +517,19 @@
       for (let number = 1; number <= lastPage; number++) {
         const button = document.createElement('button');
         button.type = 'button';
-        button.textContent = issue.pageLabels?.[String(number)] || String(number).padStart(3, '0');
-        button.title = scanFor(number) ? `Page ${number}` : `Page ${number} manquante`;
-        if (!scanFor(number)) button.classList.add('absent');
+        const label = document.createElement('span');
+        label.className = 'page-number';
+        label.textContent = issue.pageLabels?.[String(number)] || String(number).padStart(3, '0');
+        button.append(label);
+        if (!issueScan(number)) button.classList.add('absent');
         button.addEventListener('click', () => {
           viewIndex = views.findIndex(pages => pages.includes(number));
           focusedPage = null;
+          if (favoritesMode && !savedPages.has(number)) favoritesMode = false;
           hideIndex();
           renderPages();
         });
+        indexButtons.push(button);
         grid.append(button);
       }
       panelBody.append(heading, grid);
@@ -382,6 +566,8 @@
 
     previous.addEventListener('click', () => go(-1));
     next.addEventListener('click', () => go(1));
+    favoriteButton.addEventListener('click', toggleFavorite);
+    favoritesModeButton.addEventListener('click', toggleFavoritesMode);
     indexButton.addEventListener('click', showIndex);
     closePanel.addEventListener('click', hideIndex);
     panel.addEventListener('click', event => { if (event.target === panel) hideIndex(); });
@@ -389,7 +575,7 @@
     buildIndex();
     renderPages();
     scrollTo(0, 0);
-    return {go, fitPages, hideIndex, panel, collection, issue};
+    return {go, fitPages, hideIndex, toggleFavorite, panel, collection, issue};
   }
 
   function renderRoute() {
@@ -410,6 +596,12 @@
     if (event.key === 'Escape') {
       lastIssueSlug = activeViewer.issue.slug;
       location.hash = `#/${activeViewer.collection.slug}`;
+    } else if (event.code === 'Space' || event.key === ' ') {
+      if (event.repeat || !activeViewer.panel.hidden ||
+          (event.target instanceof Element &&
+           event.target.closest('input, select, textarea, [contenteditable="true"]'))) return;
+      event.preventDefault();
+      activeViewer.toggleFavorite();
     } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       if (!activeViewer.panel.hidden) activeViewer.hideIndex();

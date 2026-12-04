@@ -14,10 +14,10 @@
       document.documentElement.dataset.theme = 'light';
     }
   </script>
-  <link rel="stylesheet" href="home.css?v=20261201-2">
-  <link rel="stylesheet" href="magazine.css?v=20261201-2">
+  <link rel="stylesheet" href="home.css?v=20261204-1">
+  <link rel="stylesheet" href="magazine.css?v=20261204-1">
   <script src="data.js" defer></script>
-  <script src="app.js?v=20261201-2" defer></script>
+  <script src="app.js?v=20261204-1" defer></script>
 </head>
 <body class="home-page">
   <div id="app"></div>
@@ -38,6 +38,10 @@
       </header>
       <div class="section-heading"><h2>Les collections</h2><span id="magazine-count"></span></div>
       <main id="magazine-grid" class="magazine-grid" aria-label="Choisir un magazine"></main>
+      <section class="favorites-section" aria-labelledby="favorites-heading">
+        <div class="section-heading"><h2 id="favorites-heading">Vos favoris</h2><span id="favorites-count"></span></div>
+        <div id="favorites-groups"></div>
+      </section>
       <footer><span>Archives interactives de la presse jeu vidéo.</span><a href="https://www.abandonware-magazines.org/" target="_blank" rel="noopener noreferrer">Images : Abandonware Magazines ↗</a></footer>
     </div>
   </template>
@@ -77,15 +81,20 @@
       <a id="back-link" class="back-link" href="#/" aria-label="Retour à la galerie" title="Retour à la galerie (Échap)">‹</a>
       <div class="viewer-title"><strong id="issue-label"></strong><span id="issue-date"></span></div>
       <div class="spacer"></div>
-      <button id="index-button" class="index-button" type="button" aria-expanded="false" aria-controls="index-panel">Index des pages</button>
+      <div class="viewer-actions">
+        <button id="favorites-mode-button" class="favorites-mode-button" type="button" aria-pressed="false" hidden><span class="mode-label-full">Afficher les favoris</span><span class="mode-label-short">Favoris</span></button>
+        <button id="favorite-button" class="favorite-button" type="button" aria-pressed="false" aria-keyshortcuts="Space" aria-label="Ajouter aux favoris" title="Ajouter aux favoris (Espace)"><span class="favorite-button-star" aria-hidden="true">☆</span><span class="favorite-button-text">Ajouter aux favoris</span></button>
+        <button id="index-button" class="index-button" type="button" aria-expanded="false" aria-controls="index-panel"><span id="index-label-full"></span><span id="index-label-short"></span></button>
+      </div>
     </header>
     <main id="stage" class="reader-stage" aria-label="Pages du magazine"></main>
     <footer class="viewer-footer">
       <button id="previous" class="nav-button" type="button" aria-label="Pages précédentes" title="Pages précédentes (←)">‹</button>
       <span id="page-progress" class="page-progress" aria-live="polite"></span>
       <button id="next" class="nav-button" type="button" aria-label="Pages suivantes" title="Pages suivantes (→)">›</button>
-      <span class="viewer-hint">← → pour tourner les pages · Échap pour la galerie</span>
+      <span class="viewer-hint">← → tourner les pages · Espace favoris · Échap galerie</span>
     </footer>
+    <div id="favorite-toast" class="favorite-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
     <div id="index-panel" class="index-panel" hidden>
       <aside class="panel-content" aria-label="Index des pages">
         <div class="panel-header"><h2>Index des pages</h2><button id="close-panel" class="icon-button" type="button" aria-label="Fermer l’index">×</button></div>
