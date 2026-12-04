@@ -571,7 +571,8 @@
     const openedFavoritePage = openedFromFavorites?.collectionSlug === collection.slug &&
       openedFromFavorites?.issueSlug === issue.slug && openedFromFavorites.number === requestedPage
       && savedPages.has(requestedPage);
-    let focusedPage = openedFavoritePage ? requestedPage : null;
+    let focusedPage = openedFavoritePage &&
+      views[viewIndex].filter(number => savedPages.has(number)).length === 1 ? requestedPage : null;
     let favoritesMode = openedFavoritePage;
     let toastTimer;
     const indexButtons = [];
@@ -702,7 +703,7 @@
           const currentFavorites = views[viewIndex].filter(number => savedPages.has(number));
           const sibling = currentFavorites[currentFavorites.indexOf(focusedPage) + delta];
           if (sibling !== undefined) {
-            focusedPage = sibling;
+            focusedPage = null;
             renderPages();
             return;
           }
