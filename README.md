@@ -20,11 +20,11 @@ Puis ouvrir `http://localhost:8000/`.
 
 Les URL après le `#` permettent d’ouvrir directement une revue ou un numéro, même sur un hébergement statique sans configuration particulière. Exemple : `index.html#/tilt/001/p/2`.
 
-Les flèches gauche et droite tournent les pages ; **Échap** revient à la galerie. L’index permet d’atteindre une page et signale les scans absents. La couverture et la dernière page sont seules ; les pages intérieures sont présentées en vis-à-vis. Un clic agrandit une page.
+Les flèches gauche et droite tournent les pages ; **Échap** revient à la galerie. L’index permet d’atteindre une page et signale les scans absents. La couverture et la dernière page sont seules ; les pages intérieures sont présentées en vis-à-vis. Un clic sur une page ajoute ou retire uniquement cette page des favoris.
 
-Dans le lecteur, **Espace** ou le bouton ☆ ajoute les pages visibles aux favoris ; une seconde activation les retire. Le bouton « Afficher les favoris » parcourt uniquement les pages enregistrées. Les favoris apparaissent aussi sur l’accueil, regroupés par revue. Ils sont conservés dans le stockage local du navigateur utilisé, sans compte ni synchronisation entre appareils.
+Dans le lecteur, **Espace** ou le bouton ☆ ajoute les pages visibles aux favoris ; une seconde activation les retire. Pour marquer une seule page au clavier, placez le focus dessus avec Tab et appuyez sur Entrée ou Espace. Le bouton « Afficher les favoris » parcourt uniquement les pages enregistrées. Les favoris apparaissent aussi sur l’accueil, regroupés par revue. Ils sont conservés dans le stockage local du navigateur utilisé, sans compte ni synchronisation entre appareils.
 
-Une page ouverte depuis « Vos favoris » s’affiche seule. Si elle est retirée des favoris, le lecteur revient au groupe de sa revue sur l’accueil ; si le groupe disparaît, l’accueil revient en haut.
+Une page ouverte depuis « Vos favoris » s’affiche seule, avec le mode favoris déjà activé : les flèches ne parcourent que les pages enregistrées. Si elle est retirée des favoris, le lecteur revient au groupe de sa revue sur l’accueil ; si le groupe disparaît, l’accueil revient en haut.
 
 Sur l’accueil, les couvertures des revues visibles sont prioritaires. Les vignettes des pages favorites ne commencent à charger que lorsqu’elles approchent de l’écran, avec une priorité réseau basse.
 

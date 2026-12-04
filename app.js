@@ -417,10 +417,11 @@
     if (lastPage > 1) views.push([lastPage]);
     let viewIndex = views.findIndex(pages => pages.includes(requestedPage));
     if (viewIndex < 0) viewIndex = 0;
-    let focusedPage = openedFromFavorites?.collectionSlug === collection.slug &&
+    const openedFavoritePage = openedFromFavorites?.collectionSlug === collection.slug &&
       openedFromFavorites?.issueSlug === issue.slug && openedFromFavorites.number === requestedPage
-      ? requestedPage : null;
-    let favoritesMode = false;
+      && savedPages.has(requestedPage);
+    let focusedPage = openedFavoritePage ? requestedPage : null;
+    let favoritesMode = openedFavoritePage;
     let toastTimer;
     const indexButtons = [];
     const issueScan = number => scanFor(issue, number);
@@ -444,10 +445,26 @@
 
     function pageElement(number) {
       const scan = issueScan(number);
+      const saved = savedPages.has(number);
       const leaf = document.createElement('div');
       leaf.className = 'leaf';
+      if (number > 1 && number < lastPage && number % 2 === 0) leaf.classList.add('leaf-page-left');
       leaf.dataset.ratio = '0.73';
-      leaf.setAttribute('aria-label', scan ? `Page ${number}` : `Page ${number} manquante`);
+      leaf.dataset.page = String(number);
+      leaf.classList.toggle('favorite', saved);
+      leaf.tabIndex = 0;
+      leaf.setAttribute('role', 'button');
+      leaf.setAttribute('aria-pressed', String(saved));
+      leaf.setAttribute('aria-label', `Page ${number}${scan ? '' : ' manquante'}, ${saved ? 'retirer des favoris' : 'ajouter aux favoris'}`);
+      leaf.title = saved ? 'Cliquer pour retirer cette page des favoris' : 'Cliquer pour ajouter cette page aux favoris';
+      leaf.addEventListener('click', () => toggleFavorite([number]));
+      leaf.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.code !== 'Space') return;
+        event.preventDefault();
+        event.stopPropagation();
+        toggleFavorite([number]);
+        if (document.body.contains(stage)) stage.querySelector(`.leaf[data-page="${number}"]`)?.focus({preventScroll: true});
+      });
       if (scan) {
         leaf.classList.add('leaf-scan');
         const image = document.createElement('img');
@@ -461,11 +478,6 @@
         });
         if (scan.side) leaf.classList.add(`leaf-${scan.side}`);
         leaf.append(image);
-        leaf.title = 'Cliquer pour agrandir cette page';
-        leaf.addEventListener('click', () => {
-          focusedPage = focusedPage === number ? null : number;
-          renderPages();
-        });
       } else {
         leaf.classList.add('leaf-missing');
         const numberText = document.createElement('span');
@@ -495,7 +507,6 @@
       const pages = visiblePages();
       stage.replaceChildren(...pages.map(pageElement));
       stage.classList.toggle('single', pages.length === 1);
-      stage.classList.toggle('focused', focusedPage !== null);
       stage.classList.toggle('spread', pages.length === 2);
       fitPages();
       progress.textContent = pages.length === 1
@@ -503,8 +514,12 @@
         : `Pages ${pageLabel(issue, pages[0])}–${pageLabel(issue, pages[1])} / ${lastPage}`;
       const available = favoritesMode ? favoriteViews() : views.map((_, index) => index);
       const position = available.indexOf(viewIndex);
-      previous.disabled = position <= 0;
-      next.disabled = position >= available.length - 1;
+      const currentFavorites = favoritesMode && focusedPage !== null
+        ? views[viewIndex].filter(number => savedPages.has(number)) : [];
+      const focusedPosition = currentFavorites.indexOf(focusedPage);
+      previous.disabled = position <= 0 && focusedPosition <= 0;
+      next.disabled = position >= available.length - 1 &&
+        (focusedPosition < 0 || focusedPosition >= currentFavorites.length - 1);
       history.replaceState(null, '', routeFor(collection, issue, views[viewIndex][0]));
       preload(available[position + 1]);
       preload(available[position - 1]);
@@ -512,14 +527,25 @@
     }
 
     function go(delta) {
-      if (focusedPage !== null) focusedPage = null;
       if (favoritesMode) {
+        if (focusedPage !== null) {
+          const currentFavorites = views[viewIndex].filter(number => savedPages.has(number));
+          const sibling = currentFavorites[currentFavorites.indexOf(focusedPage) + delta];
+          if (sibling !== undefined) {
+            focusedPage = sibling;
+            renderPages();
+            return;
+          }
+        }
         const available = favoriteViews();
         const position = available.indexOf(viewIndex);
-        viewIndex = available[Math.max(0, Math.min(available.length - 1, position + delta))];
+        const destination = available[Math.max(0, Math.min(available.length - 1, position + delta))];
+        if (destination === viewIndex) return;
+        viewIndex = destination;
       } else {
         viewIndex = Math.max(0, Math.min(views.length - 1, viewIndex + delta));
       }
+      focusedPage = null;
       renderPages();
     }
 
@@ -551,8 +577,7 @@
       });
     }
 
-    function toggleFavorite() {
-      const pages = visiblePages();
+    function toggleFavorite(pages = visiblePages()) {
       const removing = pages.every(number => savedPages.has(number));
       pages.forEach(number => removing ? savedPages.delete(number) : savedPages.add(number));
       const persisted = saveFavorites();
@@ -660,7 +685,7 @@
 
     previous.addEventListener('click', () => go(-1));
     next.addEventListener('click', () => go(1));
-    favoriteButton.addEventListener('click', toggleFavorite);
+    favoriteButton.addEventListener('click', () => toggleFavorite());
     favoritesModeButton.addEventListener('click', toggleFavoritesMode);
     indexButton.addEventListener('click', showIndex);
     closePanel.addEventListener('click', hideIndex);
