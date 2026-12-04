@@ -10,6 +10,7 @@
   const galleryScroll = new Map();
   const app = document.getElementById('app');
   const favoritesKey = 'magazine-favorites-v1';
+  const favoritesFormat = 'nostalgie-micro-favorites';
   const favorites = new Map();
   let favoritesObserver = null;
   let homeVersion = 0;
@@ -36,17 +37,55 @@
     }
   } catch {}
 
-  function saveFavorites() {
-    const stored = {};
+  function favoriteEntries() {
+    const stored = Object.create(null);
     for (const [key, pages] of favorites) {
       if (pages.size) stored[key] = [...pages].sort((a, b) => a - b);
     }
+    return stored;
+  }
+
+  function saveFavorites() {
     try {
-      localStorage.setItem(favoritesKey, JSON.stringify(stored));
+      localStorage.setItem(favoritesKey, JSON.stringify(favoriteEntries()));
       return true;
     } catch {
       return false;
     }
+  }
+
+  function parseFavoritesFile(value) {
+    const isRecord = entry => entry !== null && typeof entry === 'object' && !Array.isArray(entry);
+    if (!isRecord(value)) throw new Error('Ce fichier ne contient pas de favoris valides.');
+    let source = value;
+    if (Object.hasOwn(value, 'favorites')) {
+      if (value.format !== undefined && value.format !== favoritesFormat) throw new Error('Format de favoris non reconnu.');
+      if (value.version !== undefined && value.version !== 1) throw new Error('Version de favoris non reconnue.');
+      source = value.favorites;
+    }
+    if (!isRecord(source)) throw new Error('Ce fichier ne contient pas de favoris valides.');
+    const entries = new Map();
+    let count = 0;
+    let ignored = 0;
+    for (const [key, pages] of Object.entries(source)) {
+      const parts = key.split('/');
+      const issue = parts.length === 2 ? issueMaps.get(parts[0])?.get(parts[1]) : null;
+      if (!issue || !Array.isArray(pages)) {
+        ignored++;
+        continue;
+      }
+      const valid = new Set();
+      for (const number of pages) {
+        if (Number.isInteger(number) && number >= 1 && number <= issue.pages.length) valid.add(number);
+        else ignored++;
+      }
+      if (valid.size) {
+        entries.set(key, valid);
+        count += valid.size;
+      }
+    }
+    if (Object.keys(source).length && !count) throw new Error('Aucun favori reconnu dans ce fichier.');
+    return {entries, count, ignored};
   }
 
   function scanFor(issue, number) {
@@ -100,6 +139,76 @@
       document.documentElement.dataset.theme = theme;
       try { localStorage.setItem('magazine-theme', theme); } catch {}
       syncTheme();
+    });
+
+    const feedback = document.getElementById('favorites-message');
+    const fileInput = document.getElementById('favorites-file');
+    let feedbackTimer;
+    const showFeedback = message => {
+      feedback.textContent = message;
+      feedback.hidden = false;
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => { feedback.hidden = true; }, 6000);
+    };
+    document.getElementById('export-favorites').addEventListener('click', () => {
+      try {
+        const entries = favoriteEntries();
+        const count = Object.values(entries).reduce((total, pages) => total + pages.length, 0);
+        const payload = {format: favoritesFormat, version: 1, exportedAt: new Date().toISOString(), favorites: entries};
+        const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2) + '\n'], {type: 'application/json'}));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `favoris-magazines-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showFeedback(`${count} ${count === 1 ? 'page exportée' : 'pages exportées'} en JSON.`);
+      } catch {
+        showFeedback('Impossible de créer le fichier JSON.');
+      }
+    });
+    document.getElementById('import-favorites').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', async () => {
+      const file = fileInput.files?.[0];
+      fileInput.value = '';
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        showFeedback('Ce fichier est trop volumineux pour une liste de favoris.');
+        return;
+      }
+      try {
+        const {entries, ignored} = parseFavoritesFile(JSON.parse((await file.text()).replace(/^\uFEFF/, '')));
+        if (!entries.size) {
+          showFeedback('Ce fichier ne contient aucun favori à importer.');
+          return;
+        }
+        let added = 0;
+        for (const [key, pages] of entries) {
+          const current = favorites.get(key) || new Set();
+          for (const number of pages) {
+            if (!current.has(number)) {
+              current.add(number);
+              added++;
+            }
+          }
+          favorites.set(key, current);
+        }
+        const persisted = saveFavorites();
+        if (added && document.body.classList.contains('home-page')) {
+          homeVersion++;
+          favoritesObserver?.disconnect();
+          favoritesObserver = null;
+          renderHomeFavorites();
+          scheduleFavoriteImages([], homeVersion, true);
+        }
+        const result = added
+          ? `${added} ${added === 1 ? 'page ajoutée' : 'pages ajoutées'} aux favoris.`
+          : 'Tous les favoris du fichier étaient déjà présents.';
+        showFeedback(`${result}${ignored ? ` ${ignored} ${ignored === 1 ? 'entrée ignorée' : 'entrées ignorées'}.` : ''}${persisted ? '' : ' Enregistré pour cette session seulement.'}`);
+      } catch (error) {
+        showFeedback(error instanceof SyntaxError ? 'Fichier JSON invalide.' : error.message || 'Import impossible.');
+      }
     });
 
     const grid = document.getElementById('magazine-grid');
@@ -193,6 +302,7 @@
 
   function renderHomeFavorites() {
     const groups = document.getElementById('favorites-groups');
+    groups.replaceChildren();
     let total = 0;
     for (const collection of collections) {
       const saved = [];

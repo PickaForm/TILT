@@ -26,6 +26,8 @@ Dans le lecteur, **Espace** ou le bouton ☆ ajoute les pages visibles aux favor
 
 Une page ouverte depuis « Vos favoris » s’affiche seule, avec le mode favoris déjà activé : les flèches ne parcourent que les pages enregistrées. Si elle est retirée des favoris, le lecteur revient au groupe de sa revue sur l’accueil ; si le groupe disparaît, l’accueil revient en haut.
 
+Sur l’accueil, « Exporter JSON » télécharge les favoris pour les sauvegarder ou les transférer vers un autre navigateur. « Importer JSON » ajoute les pages du fichier aux favoris présents, sans supprimer les favoris existants. Un export vide est accepté ; les numéros et pages inconnus d’un fichier importé sont ignorés.
+
 Sur l’accueil, les couvertures des revues visibles sont prioritaires. Les vignettes des pages favorites ne commencent à charger que lorsqu’elles approchent de l’écran, avec une priorité réseau basse.
 
 Les couvertures et scans sont chargés directement depuis le site source : une connexion internet est nécessaire. Le projet ne contient aucune image ni archive ZIP locale. Les sections CD-ROM de Génération 4, Joystick et Amiga News ne figurent pas dans les galeries.
