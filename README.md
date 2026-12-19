@@ -20,7 +20,7 @@ Puis ouvrir `http://localhost:8000/`.
 
 Les URL après le `#` permettent d’ouvrir directement une revue ou un numéro, même sur un hébergement statique sans configuration particulière. Exemple : `index.html#/tilt/001/p/2`.
 
-Les flèches gauche et droite tournent les pages ; **Échap** revient à la galerie. L’index permet d’atteindre une page et signale les scans absents. La couverture et la dernière page sont seules ; les pages intérieures sont présentées en vis-à-vis. Un clic sur une page ajoute ou retire uniquement cette page des favoris.
+Les flèches gauche et droite tournent les pages ; **Échap** revient du lecteur à la galerie, puis de la galerie à la liste des magazines. L’index permet d’atteindre une page et signale les scans absents. La couverture et la dernière page sont seules ; les pages intérieures sont présentées en vis-à-vis. Un clic sur une page ajoute ou retire uniquement cette page des favoris.
 
 Huit numéros de Jeux & Stratégie sont numérisés sous forme de doubles pages. Le catalogue associe chaque moitié du scan à sa page physique : le lecteur affiche un seul scan par ouverture, avec une couverture et une quatrième de couverture séparées. Les favoris restent indépendants pour la page gauche et la page droite.
 

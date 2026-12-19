@@ -899,11 +899,20 @@
   }
 
   document.addEventListener('keydown', event => {
-    if (!activeViewer) return;
     if (event.key === 'Escape') {
+      if (currentRoute?.type === 'gallery') {
+        event.preventDefault();
+        location.hash = '#/';
+        return;
+      }
+      if (!activeViewer) return;
+      event.preventDefault();
       lastIssueSlug = activeViewer.issue.slug;
       location.hash = `#/${activeViewer.collection.slug}`;
-    } else if (event.code === 'Space' || event.key === ' ') {
+      return;
+    }
+    if (!activeViewer) return;
+    if (event.code === 'Space' || event.key === ' ') {
       if (event.repeat || !activeViewer.panel.hidden ||
           (event.target instanceof Element &&
            event.target.closest('input, select, textarea, [contenteditable="true"]'))) return;
