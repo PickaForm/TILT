@@ -63,5 +63,20 @@
     "title": "L'hebdo qui faisait taper les nuits.",
     "intro": "De 1983 à 1987, Hebdogiciel apportait chaque semaine des programmes à recopier, des tests sans détour et les dessins mordants de Carali. Entre jeux, listings et découvertes sur tous les micros, ces pages réveillent le plaisir de faire marcher soi-même sa machine.",
     "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=7&page=presentation"
+  },
+  "arcades-hebdo": {
+    "title": "Des salles d'arcade à l'hebdo.",
+    "intro": "Arcades suivait les jeux vidéo avec l'énergie des salles d'arcade : tests, nouveautés et reportages. Après dix numéros mensuels, la revue est devenue Arcades Hebdo en septembre 1988, pour retrouver chaque semaine les machines et les jeux qui faisaient rêver.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=203&page=presentation"
+  },
+  "commodore-revue": {
+    "title": "La famille Commodore en pages.",
+    "intro": "Du Commodore 64 à l'Amiga, Commodore Revue accompagnait les passionnés avec jeux, logiciels et conseils pratiques. Replongez dans ces années où chaque nouveau programme donnait une raison de rallumer son micro.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=58&page=presentation"
+  },
+  "jeux-et-strategie": {
+    "title": "Le plaisir de jouer, sous toutes ses formes.",
+    "intro": "Jeux & Stratégie faisait dialoguer énigmes, jeux de société, jeux de rôle et micro-informatique. Ses jeux à découper, ses casse-tête et la rubrique J&S Micro rappellent une époque où l'on passait sans hésiter de l'échiquier à l'ordinateur.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=185&page=presentation"
   }
 }

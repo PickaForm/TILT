@@ -40,6 +40,14 @@
     "listed_gib": 1.02
   },
   {
+    "slug": "arcades-hebdo",
+    "name": "Arcades / Arcades Hebdo",
+    "mag_id": 203,
+    "pages": 1,
+    "issues": 15,
+    "listed_gib": 0.74
+  },
+  {
     "slug": "atari-1st",
     "name": "Atari 1ST",
     "mag_id": 4,
@@ -64,6 +72,14 @@
     "listed_gib": 1.75
   },
   {
+    "slug": "commodore-revue",
+    "name": "Commodore Revue",
+    "mag_id": 58,
+    "pages": 2,
+    "issues": 22,
+    "listed_gib": 1.9
+  },
+  {
     "slug": "gen-4",
     "name": "Génération 4",
     "mag_id": 27,
@@ -78,6 +94,14 @@
     "pages": 9,
     "issues": 161,
     "listed_gib": 4.65
+  },
+  {
+    "slug": "jeux-et-strategie",
+    "name": "Jeux & Stratégie",
+    "mag_id": 185,
+    "pages": 5,
+    "issues": 54,
+    "listed_gib": 5.66
   },
   {
     "slug": "joystick",

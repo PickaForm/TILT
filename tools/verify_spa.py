@@ -13,7 +13,7 @@ def read_js(path):
 
 
 collections = read_js(ROOT / 'data.js')
-assert len(collections) == 13
+assert len(collections) == 16
 assert len({collection['slug'] for collection in collections}) == len(collections)
 assert (ROOT / 'index.html').is_file()
 assert (ROOT / 'app.js').is_file()
@@ -47,7 +47,7 @@ for index, collection in enumerate(collections):
             assert isinstance(encoded, int) and 0 <= encoded < len(issue['files']) * 3
             file = issue['files'][encoded // 3]
             url = file if file.startswith('https://') else issue['base'] + file
-            assert urlsplit(url).hostname == 'download.abandonware.org', (slug, issue['slug'])
+            assert urlsplit(url).hostname in ('download.abandonware.org', 'www.abandonware-magazines.org'), (slug, issue['slug'])
             scan_count += 1
         issue_count += 1
 
@@ -86,7 +86,7 @@ assert {slug: [number for number, page in enumerate(issue['pages'], 1) if page i
         for slug, issue in issues.items() if None in issue['pages']} == {
             '037': [20], '075': [20], '093': [11], '110': [9, 10], '137': [13, 14]}
 
-assert issue_count == 1250
-assert scan_count == 143147
-assert gap_count == 3593
+assert issue_count == 1341
+assert scan_count == 152107
+assert gap_count == 4011
 print(f'Validated {issue_count} issues, {scan_count} scans, {gap_count} missing positions.')
