@@ -159,7 +159,8 @@
     "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=185&num=5109&album=oui",
     "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Jeux et Strategie/jeuxetstrategie_numero019.jpg",
     "download_url": "https://www.abandonware-magazines.org/download.php?num=5109",
-    "size_mb_listed": 54.0
+    "size_mb_listed": 54.0,
+    "scanLayout": "double-page"
   },
   {
     "id": "5110",
@@ -168,7 +169,8 @@
     "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=185&num=5110&album=oui",
     "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Jeux et Strategie/jeuxetstrategie_numero020.jpg",
     "download_url": "https://www.abandonware-magazines.org/download.php?num=5110",
-    "size_mb_listed": 62.0
+    "size_mb_listed": 62.0,
+    "scanLayout": "double-page"
   },
   {
     "id": "3803",
@@ -240,7 +242,8 @@
     "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=185&num=5111&album=oui",
     "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Jeux et Strategie/jeuxetstrategie_numero027.jpg",
     "download_url": "https://www.abandonware-magazines.org/download.php?num=5111",
-    "size_mb_listed": 54.0
+    "size_mb_listed": 54.0,
+    "scanLayout": "double-page"
   },
   {
     "id": "3761",
@@ -267,7 +270,8 @@
     "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=185&num=5112&album=oui",
     "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Jeux et Strategie/jeuxetstrategie_numero030.jpg",
     "download_url": "https://www.abandonware-magazines.org/download.php?num=5112",
-    "size_mb_listed": 44.0
+    "size_mb_listed": 44.0,
+    "scanLayout": "double-page"
   },
   {
     "id": "3763",
@@ -438,7 +442,8 @@
     "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=185&num=5113&album=oui",
     "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Jeux et Strategie/jeuxetstrategie_numero052.jpg",
     "download_url": "https://www.abandonware-magazines.org/download.php?num=5113",
-    "size_mb_listed": 44.0
+    "size_mb_listed": 44.0,
+    "scanLayout": "double-page"
   },
   {
     "id": "5114",
@@ -456,7 +461,8 @@
     "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=185&num=5118&album=oui",
     "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Jeux et Strategie/jeuxetstrategie_numero057.jpg",
     "download_url": "https://www.abandonware-magazines.org/download.php?num=5118",
-    "size_mb_listed": 40.0
+    "size_mb_listed": 40.0,
+    "scanLayout": "double-page"
   },
   {
     "id": "5119",
@@ -465,7 +471,8 @@
     "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=185&num=5119&album=oui",
     "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Jeux et Strategie/jeuxetstrategie_numero058.jpg",
     "download_url": "https://www.abandonware-magazines.org/download.php?num=5119",
-    "size_mb_listed": 42.0
+    "size_mb_listed": 42.0,
+    "scanLayout": "double-page"
   },
   {
     "id": "5120",
@@ -483,6 +490,7 @@
     "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=185&num=6641&album=oui",
     "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Jeux et Strategie/jeuxetstrategie_numero06.jpg",
     "download_url": "https://www.abandonware-magazines.org/download.php?num=6641",
-    "size_mb_listed": 41.0
+    "size_mb_listed": 41.0,
+    "scanLayout": "double-page"
   }
 ]

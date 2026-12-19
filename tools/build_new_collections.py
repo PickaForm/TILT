@@ -29,7 +29,6 @@ DETAILS = {
     },
 }
 
-
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -107,6 +106,33 @@ def parse_commodore(files):
             positions[slot] = (file, 0)
             labels[slot] = f"Supplément {number}"
     return positions, labels, set()
+
+
+def parse_double_page_scans(files, issue_slug):
+    """Expand numbered landscape scans into physical page positions.
+
+    Scan 01 contains the back cover on the left and front cover on the right.
+    Each later scan has an interior spread. Missing scan numbers leave two
+    missing page positions.
+    """
+    scans = {}
+    for file in files:
+        match = re.search(r"(?i)Page[_ -]*(\d{1,3})([a-z]?)\.jpe?g$", file["filename"])
+        if match and not match[2]:
+            number = int(match[1])
+            if number in scans:
+                raise ValueError(f"Duplicate double-page scan {issue_slug}:{number}")
+            scans[number] = file
+    if 1 not in scans:
+        raise ValueError(f"Missing double-page cover scan: {issue_slug}")
+    last = max(scans) * 2
+    cover = scans[1]
+    positions = {1: (cover, 2), last: (cover, 1)}
+    for number, file in scans.items():
+        if number > 1:
+            positions[number * 2 - 2] = (file, 1)
+            positions[number * 2 - 1] = (file, 2)
+    return positions, {}, {file["url"] for file in scans.values()}
 
 
 def parse_jeux(files, issue_slug, cover_url):
@@ -204,6 +230,9 @@ def parse_jeux(files, issue_slug, cover_url):
 
 def build_issue(record, album, collection_slug):
     slug, label, date, kind = parse_title(record["title"])
+    scan_layout = record.get("scanLayout")
+    if scan_layout not in (None, "double-page"):
+        raise ValueError(f"Unknown scan layout for {collection_slug}/{slug}: {scan_layout}")
     year = re.search(r"(19\d{2})", date)
     if not year:
         if collection_slug == "commodore-revue" and slug == "020":
@@ -212,7 +241,9 @@ def build_issue(record, album, collection_slug):
             raise ValueError(f"No year: {record['title']}")
     else:
         year_value = int(year[1])
-    if collection_slug == "arcades-hebdo":
+    if scan_layout == "double-page":
+        positions, labels, selected = parse_double_page_scans(album, slug)
+    elif collection_slug == "arcades-hebdo":
         positions, labels, selected = parse_arcades(album)
     elif collection_slug == "commodore-revue":
         positions, labels, selected = parse_commodore(album)
@@ -233,7 +264,13 @@ def build_issue(record, album, collection_slug):
         if url not in file_index:
             file_index[url] = len(files)
             files.append(url[len(base):] if url.startswith(base) else url)
-        pages.append(file_index[url] * 3 + side)
+        if scan_layout == "double-page":
+            expected_side = 2 if slot == 1 or (slot < last and slot % 2) else 1
+            if side != expected_side:
+                raise ValueError(f"Wrong double-page side: {collection_slug}/{slug}/{slot}")
+            pages.append(file_index[url])
+        else:
+            pages.append(file_index[url] * 3 + side)
         selected.add(url)
     extras = [{"name": file["filename"], "src": file["url"]}
               for file in album if file["url"] not in selected]
@@ -246,6 +283,8 @@ def build_issue(record, album, collection_slug):
         issue["pageLabels"] = {str(slot): name for slot, name in labels.items()}
     if extras:
         issue["extras"] = extras
+    if scan_layout:
+        issue["scanLayout"] = scan_layout
     return issue
 
 

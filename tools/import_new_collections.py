@@ -84,6 +84,15 @@ def main():
                     print(f"  albums {done}/{len(tasks)}", flush=True)
         target = ROOT / "source" / slug
         target.mkdir(parents=True, exist_ok=True)
+        prior_inventory = target / "inventory.json"
+        if prior_inventory.exists():
+            previous = {record["id"]: record for record in json.loads(prior_inventory.read_text(encoding="utf-8"))}
+            for record in inventory:
+                # Editorial scan layout is verified manually and must survive
+                # a refresh of the source site's listing.
+                prior = previous.get(record["id"], {})
+                if "scanLayout" in prior:
+                    record["scanLayout"] = prior["scanLayout"]
         (target / "inventory.json").write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         with gzip.open(target / "albums.json.gz", "wt", encoding="utf-8", compresslevel=9) as output:
             json.dump({record["id"]: albums[record["id"]] for record in inventory}, output, ensure_ascii=False)

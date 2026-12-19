@@ -92,10 +92,14 @@
   function scanFor(issue, number) {
     const encoded = issue.pages[number - 1];
     if (!Number.isInteger(encoded)) return null;
-    const file = issue.files[Math.floor(encoded / 3)];
+    const doublePage = issue.scanLayout === 'double-page';
+    const file = issue.files[doublePage ? encoded : Math.floor(encoded / 3)];
+    if (!file) return null;
     return {
       src: file.startsWith('https://') ? file : issue.base + file,
-      side: [null, 'left', 'right'][encoded % 3],
+      side: doublePage
+        ? (number === 1 ? 'right' : number === issue.pages.length || number % 2 === 0 ? 'left' : 'right')
+        : [null, 'left', 'right'][encoded % 3],
     };
   }
 

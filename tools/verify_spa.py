@@ -12,6 +12,15 @@ def read_js(path):
     return json.loads(path.read_text(encoding='utf-8').split('=', 1)[1].strip(' ;\n'))
 
 
+def decode_page(issue, number, encoded):
+    if issue.get('scanLayout') == 'double-page':
+        assert 0 <= encoded < len(issue['files'])
+        side = 'right' if number == 1 or (number < len(issue['pages']) and number % 2) else 'left'
+        return issue['files'][encoded], side
+    assert 0 <= encoded < len(issue['files']) * 3
+    return issue['files'][encoded // 3], (None, 'left', 'right')[encoded % 3]
+
+
 collections = read_js(ROOT / 'data.js')
 assert len(collections) == 16
 assert len({collection['slug'] for collection in collections}) == len(collections)
@@ -40,12 +49,13 @@ for index, collection in enumerate(collections):
         assert urlsplit(issue['cover']).hostname == 'www.abandonware-magazines.org'
         assert urlsplit(issue['source']).hostname == 'www.abandonware-magazines.org'
         assert issue['pages'] and len(issue['pages']) % 2 == 0
-        for encoded in issue['pages']:
+        assert issue.get('scanLayout') in (None, 'double-page')
+        for number, encoded in enumerate(issue['pages'], 1):
             if encoded is None:
                 gap_count += 1
                 continue
-            assert isinstance(encoded, int) and 0 <= encoded < len(issue['files']) * 3
-            file = issue['files'][encoded // 3]
+            assert isinstance(encoded, int)
+            file, _ = decode_page(issue, number, encoded)
             url = file if file.startswith('https://') else issue['base'] + file
             assert urlsplit(url).hostname in ('download.abandonware.org', 'www.abandonware-magazines.org'), (slug, issue['slug'])
             scan_count += 1
@@ -68,10 +78,10 @@ for index, collection in enumerate(collections):
                 if encoded is None:
                     assert old is None, (slug, issue['slug'], number)
                 else:
-                    file = issue['files'][encoded // 3]
+                    file, side = decode_page(issue, number, encoded)
                     url = file if file.startswith('https://') else issue['base'] + file
                     assert old and url == old['src'], (slug, issue['slug'], number)
-                    assert encoded % 3 == {None: 0, 'left': 1, 'right': 2}[old.get('side')]
+                    assert side == old.get('side')
         for extra in issue.get('extras', []):
             assert extra['name'] and urlsplit(extra['src']).hostname == 'download.abandonware.org'
     print(f'{collection["name"]}: {len(collection["issues"])} numéros', flush=True)
@@ -86,7 +96,20 @@ assert {slug: [number for number, page in enumerate(issue['pages'], 1) if page i
         for slug, issue in issues.items() if None in issue['pages']} == {
             '037': [20], '075': [20], '093': [11], '110': [9, 10], '137': [13, 14]}
 
+jeux = next(collection for collection in collections if collection['slug'] == 'jeux-et-strategie')
+folded = {issue['slug']: issue for issue in jeux['issues'] if issue.get('scanLayout') == 'double-page'}
+assert set(folded) == {'019', '020', '027', '030', '052', '057', '058', 'NF-06'}
+inventory = json.loads((ROOT / 'source/jeux-et-strategie/inventory.json').read_text(encoding='utf-8'))
+assert sum(record.get('scanLayout') == 'double-page' for record in inventory) == len(folded)
+for issue in folded.values():
+    pages = issue['pages']
+    assert pages[0] == pages[-1]
+    for left, right in zip(pages[1:-1:2], pages[2:-1:2]):
+        assert (left is None) == (right is None)
+        if left is not None:
+            assert left == right
+
 assert issue_count == 1341
-assert scan_count == 152107
-assert gap_count == 4011
+assert scan_count == 152554
+assert gap_count == 4010
 print(f'Validated {issue_count} issues, {scan_count} scans, {gap_count} missing positions.')
