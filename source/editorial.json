@@ -58,5 +58,10 @@
     "title": "Du MSX à tous les micros.",
     "intro": "Né sous le nom de MSX News en 1986, le titre devient Micro News au numéro 6 et ouvre plus largement ses pages au jeu vidéo. Son ton espiègle et ses nouvelles abondantes ont laissé de vrais souvenirs de lecture.",
     "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=8&page=presentation"
+  },
+  "hebdogiciel": {
+    "title": "L'hebdo qui faisait taper les nuits.",
+    "intro": "De 1983 à 1987, Hebdogiciel apportait chaque semaine des programmes à recopier, des tests sans détour et les dessins mordants de Carali. Entre jeux, listings et découvertes sur tous les micros, ces pages réveillent le plaisir de faire marcher soi-même sa machine.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=7&page=presentation"
   }
 }

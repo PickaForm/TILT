@@ -1,6 +1,6 @@
 # Archives interactives de magazines
 
-Le site réunit **1 089 numéros** de 12 revues : Tilt, Amiga News, Amstar, Amstrad 100%, Amstrad Magazine, Am Mag, Atari 1ST, Atari Magazine, CPC, Génération 4, Joystick et Micronews.
+Le site réunit **1 250 numéros** de 13 revues : Tilt, Amiga News, Amstar, Amstrad 100%, Amstrad Magazine, Am Mag, Atari 1ST, Atari Magazine, CPC, Génération 4, Hebdogiciel, Joystick et Micronews.
 
 Ouvrir `index.html` dans un navigateur. Un serveur local est facultatif :
 
@@ -13,7 +13,7 @@ Puis ouvrir `http://localhost:8000/`.
 ## Site en une page
 
 - `index.html` : unique page HTML, avec les modèles de l’accueil, de la galerie et du lecteur.
-- `data.js` : catalogue et pages des 1 089 numéros, notes de scan et liens vers les images.
+- `data.js` : catalogue et pages des 1 250 numéros, notes de scan et liens vers les images.
 - `app.js` : navigation, filtres, mode clair/sombre, favoris et lecteur.
 - `home.css`, `magazine.css`, `favicon.svg` : présentation.
 - `source/` : métadonnées compactes collectées auprès d’[Abandonware Magazines](https://www.abandonware-magazines.org/). Elles ne sont pas chargées par le site.

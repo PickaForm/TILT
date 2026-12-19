@@ -13,7 +13,7 @@ def read_js(path):
 
 
 collections = read_js(ROOT / 'data.js')
-assert len(collections) == 12
+assert len(collections) == 13
 assert len({collection['slug'] for collection in collections}) == len(collections)
 assert (ROOT / 'index.html').is_file()
 assert (ROOT / 'app.js').is_file()
@@ -72,9 +72,21 @@ for index, collection in enumerate(collections):
                     url = file if file.startswith('https://') else issue['base'] + file
                     assert old and url == old['src'], (slug, issue['slug'], number)
                     assert encoded % 3 == {None: 0, 'left': 1, 'right': 2}[old.get('side')]
+        for extra in issue.get('extras', []):
+            assert extra['name'] and urlsplit(extra['src']).hostname == 'download.abandonware.org'
     print(f'{collection["name"]}: {len(collection["issues"])} numéros', flush=True)
 
-assert issue_count == 1089
-assert scan_count == 138462
-assert gap_count == 3586
+hebdogiciel = next(collection for collection in collections if collection['slug'] == 'hebdogiciel')
+issues = {issue['slug']: issue for issue in hebdogiciel['issues']}
+assert len(issues) == 161 and {'HS-01', 'HS-02', '042-045', '094-097', '146-149'} <= issues.keys()
+assert issues['030']['pages'][9] // 3 == issues['030']['pages'][10] // 3
+assert [issues['030']['pages'][9] % 3, issues['030']['pages'][10] % 3] == [1, 2]
+assert issues['060']['pageLabels']['13'] == '12a' and issues['060']['pageLabels']['28'] == '24'
+assert {slug: [number for number, page in enumerate(issue['pages'], 1) if page is None]
+        for slug, issue in issues.items() if None in issue['pages']} == {
+            '037': [20], '075': [20], '093': [11], '110': [9, 10], '137': [13, 14]}
+
+assert issue_count == 1250
+assert scan_count == 143147
+assert gap_count == 3593
 print(f'Validated {issue_count} issues, {scan_count} scans, {gap_count} missing positions.')

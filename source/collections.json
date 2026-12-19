@@ -72,6 +72,14 @@
     "listed_gib": 79.33
   },
   {
+    "slug": "hebdogiciel",
+    "name": "Hebdogiciel",
+    "mag_id": 7,
+    "pages": 9,
+    "issues": 161,
+    "listed_gib": 4.65
+  },
+  {
     "slug": "joystick",
     "name": "Joystick",
     "mag_id": 30,

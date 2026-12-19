@@ -617,7 +617,7 @@
       leaf.tabIndex = 0;
       leaf.setAttribute('role', 'button');
       leaf.setAttribute('aria-pressed', String(saved));
-      leaf.setAttribute('aria-label', `Page ${number}${scan ? '' : ' manquante'}, ${saved ? 'retirer des favoris' : 'ajouter aux favoris'}`);
+      leaf.setAttribute('aria-label', `Page ${pageLabel(issue, number)}${scan ? '' : ' manquante'}, ${saved ? 'retirer des favoris' : 'ajouter aux favoris'}`);
       leaf.title = saved ? 'Cliquer pour retirer cette page des favoris' : 'Cliquer pour ajouter cette page aux favoris';
       leaf.addEventListener('click', () => toggleFavorite([number]));
       leaf.addEventListener('keydown', event => {
@@ -632,7 +632,7 @@
         const image = document.createElement('img');
         image.referrerPolicy = 'no-referrer';
         image.src = scan.src;
-        image.alt = `${magazine} ${issue.label}, page ${number}`;
+        image.alt = `${magazine} ${issue.label}, page ${pageLabel(issue, number)}`;
         image.draggable = false;
         image.addEventListener('load', () => {
           leaf.dataset.ratio = String(image.naturalWidth / (image.naturalHeight * (scan.side ? 2 : 1)));
@@ -672,8 +672,8 @@
       stage.classList.toggle('spread', pages.length === 2);
       fitPages();
       progress.textContent = pages.length === 1
-        ? `Page ${pageLabel(issue, pages[0])} / ${lastPage}`
-        : `Pages ${pageLabel(issue, pages[0])}–${pageLabel(issue, pages[1])} / ${lastPage}`;
+        ? `Page ${pageLabel(issue, pages[0])} / ${pageLabel(issue, lastPage)}`
+        : `Pages ${pageLabel(issue, pages[0])}–${pageLabel(issue, pages[1])} / ${pageLabel(issue, lastPage)}`;
       const available = favoritesMode ? favoriteViews() : views.map((_, index) => index);
       const position = available.indexOf(viewIndex);
       const currentFavorites = favoritesMode && focusedPage !== null
