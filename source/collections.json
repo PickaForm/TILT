@@ -118,5 +118,13 @@
     "pages": 4,
     "issues": 50,
     "listed_gib": 4.28
+  },
+  {
+    "slug": "st-magazine",
+    "name": "ST Magazine",
+    "mag_id": 6,
+    "pages": 8,
+    "issues": 128,
+    "listed_gib": 5.11
   }
 ]

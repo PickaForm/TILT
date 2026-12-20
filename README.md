@@ -1,6 +1,6 @@
 # Archives interactives de magazines
 
-Le site réunit **1 341 numéros** de 16 collections : Tilt, Amiga News, Amstar, Amstrad 100%, Amstrad Magazine, Am Mag, Arcades / Arcades Hebdo, Atari 1ST, Atari Magazine, CPC, Commodore Revue, Génération 4, Hebdogiciel, Jeux & Stratégie, Joystick et Micronews.
+Le site réunit **1 469 numéros** de 17 collections : Tilt, Amiga News, Amstar, Amstrad 100%, Amstrad Magazine, Am Mag, Arcades / Arcades Hebdo, Atari 1ST, Atari Magazine, CPC, Commodore Revue, Génération 4, Hebdogiciel, Jeux & Stratégie, Joystick, Micronews et ST Magazine.
 
 Ouvrir `index.html` dans un navigateur. Un serveur local est facultatif :
 
@@ -13,7 +13,7 @@ Puis ouvrir `http://localhost:8000/`.
 ## Site en une page
 
 - `index.html` : unique page HTML, avec les modèles de l’accueil, de la galerie et du lecteur.
-- `data.js` : catalogue et pages des 1 341 numéros, notes de scan et liens vers les images.
+- `data.js` : catalogue et pages des 1 469 numéros, notes de scan et liens vers les images.
 - `app.js` : navigation, filtres, mode clair/sombre, favoris et lecteur.
 - `home.css`, `magazine.css`, `favicon.svg` : présentation.
 - `source/` : métadonnées compactes collectées auprès d’[Abandonware Magazines](https://www.abandonware-magazines.org/). Elles ne sont pas chargées par le site.
@@ -23,6 +23,8 @@ Les URL après le `#` permettent d’ouvrir directement une revue ou un numéro,
 Les flèches gauche et droite tournent les pages ; **Échap** revient du lecteur à la galerie, puis de la galerie à la liste des magazines. L’index permet d’atteindre une page et signale les scans absents. La couverture et la dernière page sont seules ; les pages intérieures sont présentées en vis-à-vis. Un clic sur une page ajoute ou retire uniquement cette page des favoris.
 
 Huit numéros de Jeux & Stratégie sont numérisés sous forme de doubles pages. Le catalogue associe chaque moitié du scan à sa page physique : le lecteur affiche un seul scan par ouverture, avec une couverture et une quatrième de couverture séparées. Les favoris restent indépendants pour la page gauche et la page droite.
+
+ST Magazine mélange pages isolées et doubles pages, parfois numérotées par scan plutôt que par page. Le champ `sourceScanLayout` de `source/st-magazine/inventory.json` indique le format des albums concernés ; le catalogue encode ensuite la moitié gauche ou droite de chaque image pour le lecteur. Les 128 numéros consultables sont reconstruits page par page ; les scans absents conservent leur place dans l'index. La rubrique « Nouvelle Génération » du site source n'a pas d'album page par page et ne figure pas dans le lecteur.
 
 Le format est déclaré par numéro dans `source/jeux-et-strategie/inventory.json` puis reporté dans `data.js` avec `"scanLayout": "double-page"`. Dans ce mode, chaque valeur de `pages` désigne l'index d'un scan dans `files` ; la première et la dernière page utilisent les moitiés droite et gauche du scan de couverture. Les pages intérieures consécutives utilisent les deux moitiés d'un même scan. Une valeur `null` conserve la place d'une page absente. Par exemple, `"files": ["couverture.jpg", "interieur.jpg"]` et `"pages": [0, 1, 1, 0]` décrivent une revue de quatre pages.
 

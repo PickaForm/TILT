@@ -22,7 +22,7 @@ def decode_page(issue, number, encoded):
 
 
 collections = read_js(ROOT / 'data.js')
-assert len(collections) == 16
+assert len(collections) == 17
 assert len({collection['slug'] for collection in collections}) == len(collections)
 assert (ROOT / 'index.html').is_file()
 assert (ROOT / 'app.js').is_file()
@@ -109,7 +109,20 @@ for issue in folded.values():
         if left is not None:
             assert left == right
 
-assert issue_count == 1341
-assert scan_count == 152554
-assert gap_count == 4010
+st = next(collection for collection in collections if collection['slug'] == 'st-magazine')
+st_issues = {issue['slug']: issue for issue in st['issues']}
+assert len(st_issues) == 128 and {'001', '067', '079', '127', 'HS-01'} <= st_issues.keys()
+st_inventory = json.loads((ROOT / 'source/st-magazine/inventory.json').read_text(encoding='utf-8'))
+assert sum(item.get('sourceScanLayout') == 'numbered-spreads' for item in st_inventory) == 15
+assert sum(item.get('sourceScanLayout') == 'single-pages' for item in st_inventory) == 10
+assert st_issues['001']['pages'][1] // 3 == st_issues['001']['pages'][2] // 3
+assert [st_issues['001']['pages'][1] % 3, st_issues['001']['pages'][2] % 3] == [1, 2]
+assert st_issues['010']['pages'][1] // 3 == st_issues['010']['pages'][2] // 3
+assert [number for number, page in enumerate(st_issues['067']['pages'], 1) if page is None] == [2]
+assert None not in st_issues['079']['pages']
+assert sum(page is None for issue in st_issues.values() for page in issue['pages']) == 26
+
+assert issue_count == 1469
+assert scan_count == 167022
+assert gap_count == 4036
 print(f'Validated {issue_count} issues, {scan_count} scans, {gap_count} missing positions.')

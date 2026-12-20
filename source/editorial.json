@@ -78,5 +78,10 @@
     "title": "Le plaisir de jouer, sous toutes ses formes.",
     "intro": "Jeux & Stratégie faisait dialoguer énigmes, jeux de société, jeux de rôle et micro-informatique. Ses jeux à découper, ses casse-tête et la rubrique J&S Micro rappellent une époque où l'on passait sans hésiter de l'échiquier à l'ordinateur.",
     "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=185&page=presentation"
+  },
+  "st-magazine": {
+    "title": "L'Atari ST avait son rendez-vous.",
+    "intro": "De 1985 à 1998, ST Magazine suivait les Atari ST, STE, TT et Falcon : actualité, jeux, création, programmation et conseils pour aller plus loin avec sa machine. Retrouvez le plaisir de découvrir, numéro après numéro, tout ce que ces micros savaient faire.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=6&page=presentation"
   }
 }
