@@ -20,6 +20,12 @@ Puis ouvrir `http://localhost:8000/`.
 
 Les URL après le `#` permettent d’ouvrir directement une revue ou un numéro, même sur un hébergement statique sans configuration particulière. Exemple : `index.html#/tilt/001/p/2`.
 
+## Partage sur les réseaux sociaux
+
+En naviguant sur Netlify, l'URL reçoit `?mag=st-magazine` pour une galerie et `?mag=st-magazine&issue=001` pour un numéro, avant le `#`. Ces paramètres sont visibles par LinkedIn et les autres robots de partage ; une fonction Netlify ajoute à la réponse HTML le titre, le résumé et la grande couverture correspondants. Une URL sans `#`, telle que `https://nostalgie-micro.netlify.app/?mag=st-magazine`, ouvre aussi directement la galerie. Les anciens liens ne contenant que `#` continuent à fonctionner dans le navigateur, mais les robots n'en voient pas le magazine : il faut recopier l'URL après avoir ouvert la page.
+
+Après une modification de `data.js`, régénérer les métadonnées de partage avec `python tools/build_social_data.py`. Le fichier `netlify/social-data.js` est utilisé uniquement par Netlify ; il n'est pas chargé par le navigateur.
+
 Les flèches gauche et droite tournent les pages ; **Échap** revient du lecteur à la galerie, puis de la galerie à la liste des magazines. L’index permet d’atteindre une page et signale les scans absents. La couverture et la dernière page sont seules ; les pages intérieures sont présentées en vis-à-vis. Un clic sur une page ajoute ou retire uniquement cette page des favoris.
 
 Huit numéros de Jeux & Stratégie sont numérisés sous forme de doubles pages. Le catalogue associe chaque moitié du scan à sa page physique : le lecteur affiche un seul scan par ouverture, avec une couverture et une quatrième de couverture séparées. Les favoris restent indépendants pour la page gauche et la page droite.
@@ -50,4 +56,5 @@ Pour contrôler le fichier consolidé :
 
 ```powershell
 python tools/verify_spa.py
+node tools/verify_social_preview.mjs
 ```

@@ -1,8 +1,12 @@
 """Validate the single data.js and compare it with legacy manifests if present."""
 
 import json
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
+
+sys.dont_write_bytecode = True
+from build_social_data import build_payload
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +27,9 @@ def decode_page(issue, number, encoded):
 
 collections = read_js(ROOT / 'data.js')
 assert len(collections) == 20
+assert (ROOT / 'netlify/social-data.js').read_text(encoding='utf-8') == (
+    'export default ' + json.dumps(build_payload(), ensure_ascii=False, separators=(',', ':')) + ';\n'
+)
 assert len({collection['slug'] for collection in collections}) == len(collections)
 assert (ROOT / 'index.html').is_file()
 assert (ROOT / 'app.js').is_file()

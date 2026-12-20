@@ -104,7 +104,14 @@
   }
 
   function parseRoute() {
-    const parts = location.hash.slice(1).replace(/^\/+/, '').split('/').filter(Boolean);
+    const parts = location.hash
+      ? location.hash.slice(1).replace(/^\/+/, '').split('/').filter(Boolean)
+      : (() => {
+          const query = new URLSearchParams(location.search);
+          const magazine = query.get('mag');
+          const issue = query.get('issue');
+          return magazine ? [magazine, ...(issue ? [issue] : [])] : [];
+        })();
     if (!parts.length) return {type: 'home'};
     const collection = bySlug.get(parts[0]);
     if (!collection) return {type: 'home'};
@@ -115,6 +122,16 @@
     const page = Number.isInteger(requestedPage) && requestedPage >= 1 && requestedPage <= issue.pages.length
       ? requestedPage : 1;
     return {type: 'viewer', collection, issue, page};
+  }
+
+  function syncShareQuery(route) {
+    if (location.protocol === 'file:') return;
+    const url = new URL(location.href);
+    if (route.collection) url.searchParams.set('mag', route.collection.slug);
+    else url.searchParams.delete('mag');
+    if (route.type === 'viewer') url.searchParams.set('issue', route.issue.slug);
+    else url.searchParams.delete('issue');
+    if (url.href !== location.href) history.replaceState(null, '', url.href);
   }
 
   function mount(type) {
@@ -885,6 +902,7 @@
 
   function renderRoute() {
     const nextRoute = parseRoute();
+    syncShareQuery(nextRoute);
     if (nextRoute.type !== 'viewer' || openedFromFavorites?.collectionSlug !== nextRoute.collection.slug)
       openedFromFavorites = null;
     if (currentRoute?.type === 'viewer' && nextRoute.type === 'gallery' &&
