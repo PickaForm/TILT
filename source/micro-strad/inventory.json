@@ -1,0 +1,102 @@
+[
+  {
+    "id": "35",
+    "title": "Numéro  01 - Septembre/Octobre 1985",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=16&num=35&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Micro Strad/microstrad_numero01.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=35",
+    "size_mb_listed": 26.0,
+    "sourceScanLayout": "single-pages"
+  },
+  {
+    "id": "36",
+    "title": "Numéro  02 - Novembre/Décembre 1985",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=16&num=36&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Micro Strad/microstrad_numero02.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=36",
+    "size_mb_listed": 31.0,
+    "sourceScanLayout": "single-pages"
+  },
+  {
+    "id": "1205",
+    "title": "Numéro  03 - Janvier/Février 1986",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=16&num=1205&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Micro Strad/microstrad_numero03.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1205",
+    "size_mb_listed": 27.0,
+    "sourceScanLayout": "single-pages"
+  },
+  {
+    "id": "1181",
+    "title": "Numéro  04 - Mars/Avril 1986",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=16&num=1181&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Micro Strad/microstrad_numero04.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1181",
+    "size_mb_listed": 40.0,
+    "sourceScanLayout": "mixed"
+  },
+  {
+    "id": "1207",
+    "title": "Numéro  05 - Mai/Juin 1986",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=16&num=1207&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Micro Strad/microstrad_numero05.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1207",
+    "size_mb_listed": 28.0,
+    "sourceScanLayout": "single-pages"
+  },
+  {
+    "id": "1427",
+    "title": "Numéro  06 - Juillet/Août 1986",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=16&num=1427&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Micro Strad/microstrad_numero06.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1427",
+    "size_mb_listed": 152.0,
+    "sourceScanLayout": "single-pages"
+  },
+  {
+    "id": "37",
+    "title": "Numéro  08 - Octobre 1986",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=16&num=37&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Micro Strad/microstrad_numero08.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=37",
+    "size_mb_listed": 18.0,
+    "sourceScanLayout": "single-pages"
+  },
+  {
+    "id": "4719",
+    "title": "Numéro  09 - Novembre 1986",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=16&num=4719&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Micro Strad/microstrad_numero09.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=4719",
+    "size_mb_listed": 67.0,
+    "sourceScanLayout": "single-pages"
+  },
+  {
+    "id": "4740",
+    "title": "Numéro  10 - Décembre 1986",
+    "listing_page": 1,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=16&num=4740&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Micro Strad/microstrad_numero10.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=4740",
+    "size_mb_listed": 84.0,
+    "sourceScanLayout": "single-pages"
+  },
+  {
+    "id": "1206",
+    "title": "Numéro HS 04 - Mai 1986",
+    "listing_page": 2,
+    "source_page": "https://www.abandonware-magazines.org/affiche_mag.php?mag=16&num=1206&album=oui",
+    "cover_url": "https://www.abandonware-magazines.org/images_petitescouvertures/Micro Strad/microstrad_numerohs04.jpg",
+    "download_url": "https://www.abandonware-magazines.org/download.php?num=1206",
+    "size_mb_listed": 26.0,
+    "sourceScanLayout": "single-pages"
+  }
+]

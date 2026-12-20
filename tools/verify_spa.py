@@ -22,7 +22,7 @@ def decode_page(issue, number, encoded):
 
 
 collections = read_js(ROOT / 'data.js')
-assert len(collections) == 19
+assert len(collections) == 20
 assert len({collection['slug'] for collection in collections}) == len(collections)
 assert (ROOT / 'index.html').is_file()
 assert (ROOT / 'app.js').is_file()
@@ -143,7 +143,18 @@ assert [number for number, page in enumerate(mag_issues['009']['pages'], 1) if p
 assert mag_issues['008']['pages'][-1] is not None and mag_issues['HS-01']['year'] is None
 assert len(mag_issues['HS-13']['pages']) == 68 and None not in mag_issues['HS-13']['pages']
 
-assert issue_count == 1499
-assert scan_count == 170541
-assert gap_count == 4063
+strad = next(collection for collection in collections if collection['slug'] == 'micro-strad')
+strad_issues = {issue['slug']: issue for issue in strad['issues']}
+assert len(strad_issues) == 10 and '007' not in strad_issues
+assert {'001', '002', '004', '009', '010', 'HS-04'} <= strad_issues.keys()
+assert [number for number, page in enumerate(strad_issues['002']['pages'], 1) if page is None] == [2, 3, 6, 7, 13, 18, 24, 33, 34, 55, 56, 57, 58, 59]
+assert [number for number, page in enumerate(strad_issues['009']['pages'], 1) if page is None] == [40, 41, 42, 43, 44, 45]
+assert strad_issues['004']['pages'][1] // 3 == strad_issues['004']['pages'][2] // 3
+assert [strad_issues['004']['pages'][53] % 3, strad_issues['004']['pages'][56] % 3] == [1, 2]
+assert strad_issues['004']['pages'][53] // 3 == strad_issues['004']['pages'][56] // 3
+assert len(strad_issues['006']['extras']) == 1
+
+assert issue_count == 1509
+assert scan_count == 171137
+assert gap_count == 4083
 print(f'Validated {issue_count} issues, {scan_count} scans, {gap_count} missing positions.')

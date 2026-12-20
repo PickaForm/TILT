@@ -128,6 +128,14 @@
     "listed_gib": 1.24
   },
   {
+    "slug": "micro-strad",
+    "name": "Micro Strad",
+    "mag_id": 16,
+    "pages": 2,
+    "issues": 10,
+    "listed_gib": 0.49
+  },
+  {
     "slug": "micronews",
     "name": "Micronews",
     "mag_id": 8,

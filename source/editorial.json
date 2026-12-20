@@ -93,5 +93,10 @@
     "title": "Quatre micros, mille idées à essayer.",
     "intro": "Né de la rencontre des univers Amstrad, Atari, Amiga et PC, Micro Mag mêlait jeux, essais de logiciels et programmes à saisir. Retrouvez ces pages de 1989–1990 où l'on passait d'une machine à l'autre avec la même curiosité.",
     "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=11&page=presentation"
+  },
+  "micro-strad": {
+    "title": "Le CPC prenait vie, ligne après ligne.",
+    "intro": "De 1985 à 1986, Micro Strad explorait les Amstrad CPC 464, 664 et 6128 avec des programmes à recopier, des astuces et des idées pour pousser le BASIC plus loin. Retrouvez le plaisir de faire tourner soi-même ces petites trouvailles sur son micro.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=16&page=presentation"
   }
 }
