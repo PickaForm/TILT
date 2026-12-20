@@ -120,6 +120,14 @@
     "listed_gib": 0.85
   },
   {
+    "slug": "micro-mag",
+    "name": "Micro Mag",
+    "mag_id": 11,
+    "pages": 2,
+    "issues": 16,
+    "listed_gib": 1.24
+  },
+  {
     "slug": "micronews",
     "name": "Micronews",
     "mag_id": 8,

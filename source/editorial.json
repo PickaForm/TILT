@@ -88,5 +88,10 @@
     "title": "Les micros avaient tout à raconter.",
     "intro": "De 1983 à 1985, Micro 7 accompagnait la découverte des ordinateurs familiaux : tests de machines et de logiciels, dossiers, jeux et programmes à essayer soi-même. Retrouvez ces pages où chaque nouveau micro promettait un monde à explorer.",
     "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=41&page=presentation"
+  },
+  "micro-mag": {
+    "title": "Quatre micros, mille idées à essayer.",
+    "intro": "Né de la rencontre des univers Amstrad, Atari, Amiga et PC, Micro Mag mêlait jeux, essais de logiciels et programmes à saisir. Retrouvez ces pages de 1989–1990 où l'on passait d'une machine à l'autre avec la même curiosité.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=11&page=presentation"
   }
 }

@@ -1,6 +1,6 @@
 # Archives interactives de magazines
 
-Le site réunit **1 483 numéros** de 18 collections : Tilt, Amiga News, Amstar, Amstrad 100%, Amstrad Magazine, Am Mag, Arcades / Arcades Hebdo, Atari 1ST, Atari Magazine, CPC, Commodore Revue, Génération 4, Hebdogiciel, Jeux & Stratégie, Joystick, Micro 7, Micronews et ST Magazine.
+Le site réunit **1 499 numéros** de 19 collections : Tilt, Amiga News, Amstar, Amstrad 100%, Amstrad Magazine, Am Mag, Arcades / Arcades Hebdo, Atari 1ST, Atari Magazine, CPC, Commodore Revue, Génération 4, Hebdogiciel, Jeux & Stratégie, Joystick, Micro 7, Micro Mag, Micronews et ST Magazine.
 
 Ouvrir `index.html` dans un navigateur. Un serveur local est facultatif :
 
@@ -13,7 +13,7 @@ Puis ouvrir `http://localhost:8000/`.
 ## Site en une page
 
 - `index.html` : unique page HTML, avec les modèles de l’accueil, de la galerie et du lecteur.
-- `data.js` : catalogue et pages des 1 483 numéros, notes de scan et liens vers les images.
+- `data.js` : catalogue et pages des 1 499 numéros, notes de scan et liens vers les images.
 - `app.js` : navigation, filtres, mode clair/sombre, favoris et lecteur.
 - `home.css`, `magazine.css`, `favicon.svg` : présentation.
 - `source/` : métadonnées compactes collectées auprès d’[Abandonware Magazines](https://www.abandonware-magazines.org/). Elles ne sont pas chargées par le site.
@@ -27,6 +27,8 @@ Huit numéros de Jeux & Stratégie sont numérisés sous forme de doubles pages.
 ST Magazine mélange pages isolées et doubles pages, parfois numérotées par scan plutôt que par page. Le champ `sourceScanLayout` de `source/st-magazine/inventory.json` indique le format des albums concernés ; le catalogue encode ensuite la moitié gauche ou droite de chaque image pour le lecteur. Les 128 numéros consultables sont reconstruits page par page ; les scans absents conservent leur place dans l'index. La rubrique « Nouvelle Génération » du site source n'a pas d'album page par page et ne figure pas dans le lecteur.
 
 Micro 7 ajoute 12 numéros ordinaires et deux hors-séries Vidéo 7. Leurs doubles pages et pages isolées sont placées selon la numérotation des scans ; les quatre pages absentes dans chacun des numéros 5, 11 et 12 restent visibles dans l'index. Un commentaire sur la fiche source signale aussi des cahiers de programmation absents dans les numéros 20, 21, 28 et 29, sans préciser les pages : une note est affichée dans leur lecteur.
+
+Micro Mag ajoute 13 numéros ordinaires et trois hors-séries. Les quatre feuillets insérés dans le n° 1 suivent la page 2. Les scans manquants des n° 8 et 9 gardent leur place ; la dernière image du n° 8, bien que nommée « 155 », est affichée seule comme quatrième de couverture. La date de publication du premier hors-série n'est pas indiquée par la source et reste inconnue dans la galerie.
 
 Le format est déclaré par numéro dans `source/jeux-et-strategie/inventory.json` puis reporté dans `data.js` avec `"scanLayout": "double-page"`. Dans ce mode, chaque valeur de `pages` désigne l'index d'un scan dans `files` ; la première et la dernière page utilisent les moitiés droite et gauche du scan de couverture. Les pages intérieures consécutives utilisent les deux moitiés d'un même scan. Une valeur `null` conserve la place d'une page absente. Par exemple, `"files": ["couverture.jpg", "interieur.jpg"]` et `"pages": [0, 1, 1, 0]` décrivent une revue de quatre pages.
 

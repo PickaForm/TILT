@@ -22,7 +22,7 @@ def decode_page(issue, number, encoded):
 
 
 collections = read_js(ROOT / 'data.js')
-assert len(collections) == 18
+assert len(collections) == 19
 assert len({collection['slug'] for collection in collections}) == len(collections)
 assert (ROOT / 'index.html').is_file()
 assert (ROOT / 'app.js').is_file()
@@ -132,7 +132,18 @@ assert micro_issues['HS-00']['pages'][1] // 3 == micro_issues['HS-00']['pages'][
 assert [micro_issues['HS-00']['pages'][1] % 3, micro_issues['HS-00']['pages'][2] % 3] == [1, 2]
 assert {slug for slug, issue in micro_issues.items() if issue.get('notes')} == {'020', '021', '028', '029'}
 
-assert issue_count == 1483
-assert scan_count == 168920
-assert gap_count == 4048
+micro_mag = next(collection for collection in collections if collection['slug'] == 'micro-mag')
+mag_issues = {issue['slug']: issue for issue in micro_mag['issues']}
+assert len(mag_issues) == 16 and '002' not in mag_issues
+assert {'001', '008', '009', '014', 'HS-01', 'HS-02', 'HS-13'} <= mag_issues.keys()
+assert len(mag_issues['001']['pages']) == 136
+assert [mag_issues['001']['pageLabels'][str(number)] for number in range(3, 7)] == ['2e1', '2e2', '2e3', '2e4']
+assert [number for number, page in enumerate(mag_issues['008']['pages'], 1) if page is None] == [10, 71, 89, 90, 155]
+assert [number for number, page in enumerate(mag_issues['009']['pages'], 1) if page is None] == [11, 13, 52, 73, 74, 92, 102, 116]
+assert mag_issues['008']['pages'][-1] is not None and mag_issues['HS-01']['year'] is None
+assert len(mag_issues['HS-13']['pages']) == 68 and None not in mag_issues['HS-13']['pages']
+
+assert issue_count == 1499
+assert scan_count == 170541
+assert gap_count == 4063
 print(f'Validated {issue_count} issues, {scan_count} scans, {gap_count} missing positions.')
