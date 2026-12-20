@@ -24,9 +24,9 @@
     }
   </script>
   <link rel="stylesheet" href="home.css?v=20261204-4">
-  <link rel="stylesheet" href="magazine.css?v=20261204-6">
+  <link rel="stylesheet" href="magazine.css?v=20261220-1">
   <script src="data.js?v=20261220-4" defer></script>
-  <script src="app.js?v=20261220-1" defer></script>
+  <script src="app.js?v=20261220-2" defer></script>
 </head>
 <body class="home-page">
   <div id="app"></div>
@@ -73,7 +73,13 @@
         <p class="eyebrow" id="gallery-period"></p>
         <h1 id="gallery-heading"></h1>
         <p class="lede" id="gallery-intro"></p>
-        <a class="story-source" id="story-source" target="_blank" rel="noopener noreferrer">L’histoire de la revue ↗</a>
+        <div class="gallery-actions">
+          <a class="story-source" id="story-source" target="_blank" rel="noopener noreferrer">L’histoire de la revue ↗</a>
+          <button id="copy-gallery-link" class="copy-gallery-link" type="button" title="Copier le lien de cette revue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+            <span id="copy-gallery-label" aria-live="polite">Copier le lien</span>
+          </button>
+        </div>
       </div>
     </header>
     <nav class="filters" aria-label="Filtres de la galerie">

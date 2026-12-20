@@ -448,6 +448,46 @@
     document.getElementById('gallery-intro').textContent = collection.intro;
     document.getElementById('story-source').href = collection.presentation;
     document.getElementById('gallery-source').href = collection.presentation;
+    const copyButton = document.getElementById('copy-gallery-link');
+    const copyLabel = document.getElementById('copy-gallery-label');
+    const shareUrl = new URL('https://nostalgie-micro.netlify.app/');
+    shareUrl.searchParams.set('mag', collection.slug);
+    let copyFeedbackTimer;
+    copyButton.addEventListener('click', async () => {
+      try {
+        let copied = false;
+        if (navigator.clipboard?.writeText) {
+          try {
+            await navigator.clipboard.writeText(shareUrl.href);
+            copied = true;
+          } catch {}
+        }
+        if (!copied) {
+          const field = document.createElement('textarea');
+          field.value = shareUrl.href;
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.append(field);
+          try {
+            field.select();
+            if (!document.execCommand('copy')) throw new Error('Copie indisponible');
+          } finally {
+            field.remove();
+            copyButton.focus({preventScroll: true});
+          }
+        }
+        copyLabel.textContent = 'Lien copié !';
+        copyButton.classList.add('is-copied');
+      } catch {
+        copyLabel.textContent = 'Copie impossible';
+        copyButton.classList.remove('is-copied');
+      }
+      clearTimeout(copyFeedbackTimer);
+      copyFeedbackTimer = setTimeout(() => {
+        copyLabel.textContent = 'Copier le lien';
+        copyButton.classList.remove('is-copied');
+      }, 2500);
+    });
     const footer = document.getElementById('gallery-footer-text');
     footer.append('Une lecture des archives de ');
     const em = document.createElement('em');

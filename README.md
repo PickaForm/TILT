@@ -24,6 +24,8 @@ Les URL après le `#` permettent d’ouvrir directement une revue ou un numéro,
 
 En naviguant sur Netlify, l'URL reçoit `?mag=st-magazine` pour une galerie et `?mag=st-magazine&issue=001` pour un numéro, avant le `#`. Ces paramètres sont visibles par LinkedIn et les autres robots de partage ; une fonction Netlify ajoute à la réponse HTML le titre, le résumé et la grande couverture correspondants. Une URL sans `#`, telle que `https://nostalgie-micro.netlify.app/?mag=st-magazine`, ouvre aussi directement la galerie. Les anciens liens ne contenant que `#` continuent à fonctionner dans le navigateur, mais les robots n'en voient pas le magazine : il faut recopier l'URL après avoir ouvert la page.
 
+Le bouton « Copier le lien » dans l'en-tête de chaque galerie copie directement son URL courte prête à partager.
+
 Après une modification de `data.js`, régénérer les métadonnées de partage avec `python tools/build_social_data.py`. Le fichier `netlify/social-data.js` est utilisé uniquement par Netlify ; il n'est pas chargé par le navigateur.
 
 Les flèches gauche et droite tournent les pages ; **Échap** revient du lecteur à la galerie, puis de la galerie à la liste des magazines. L’index permet d’atteindre une page et signale les scans absents. La couverture et la dernière page sont seules ; les pages intérieures sont présentées en vis-à-vis. Un clic sur une page ajoute ou retire uniquement cette page des favoris.

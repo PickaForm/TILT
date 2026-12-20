@@ -16,6 +16,15 @@ a{color:inherit}
 .lede{font-size:15px;line-height:1.55;color:var(--intro);margin:0}
 .story-source{display:inline-block;margin-top:16px;font-size:12px;font-weight:700;color:var(--accent);text-decoration:none}
 .story-source:hover{text-decoration:underline}
+.gallery-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:18px}
+.gallery-actions .story-source{margin-top:0}
+.copy-gallery-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:8px 14px;border:1px solid var(--text);border-radius:999px;background:var(--text);color:var(--bg);font-size:12px;font-weight:800;letter-spacing:.01em;white-space:nowrap;box-shadow:0 3px 0 var(--line);transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+.copy-gallery-link svg{width:16px;height:16px;flex:none}
+.copy-gallery-link:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--line)}
+.copy-gallery-link:active{transform:translateY(1px);box-shadow:0 1px 0 var(--line)}
+.copy-gallery-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.copy-gallery-link.is-copied{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .copy-gallery-link.is-copied{color:#15171b}
 .filters{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:86px;border-bottom:1px solid var(--line)}
 .filter-tabs,.filter-right{display:flex;align-items:center;gap:24px}
 .filter-button{border:0;background:none;color:var(--muted);font-size:13px;font-weight:700;padding:16px 0;position:relative}
