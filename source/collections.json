@@ -112,6 +112,14 @@
     "listed_gib": 175.96
   },
   {
+    "slug": "micro-7",
+    "name": "Micro 7",
+    "mag_id": 41,
+    "pages": 2,
+    "issues": 14,
+    "listed_gib": 0.85
+  },
+  {
     "slug": "micronews",
     "name": "Micronews",
     "mag_id": 8,

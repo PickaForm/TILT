@@ -83,5 +83,10 @@
     "title": "L'Atari ST avait son rendez-vous.",
     "intro": "De 1985 à 1998, ST Magazine suivait les Atari ST, STE, TT et Falcon : actualité, jeux, création, programmation et conseils pour aller plus loin avec sa machine. Retrouvez le plaisir de découvrir, numéro après numéro, tout ce que ces micros savaient faire.",
     "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=6&page=presentation"
+  },
+  "micro-7": {
+    "title": "Les micros avaient tout à raconter.",
+    "intro": "De 1983 à 1985, Micro 7 accompagnait la découverte des ordinateurs familiaux : tests de machines et de logiciels, dossiers, jeux et programmes à essayer soi-même. Retrouvez ces pages où chaque nouveau micro promettait un monde à explorer.",
+    "source": "https://www.abandonware-magazines.org/affiche_mag.php?mag=41&page=presentation"
   }
 }

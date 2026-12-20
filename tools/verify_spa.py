@@ -22,7 +22,7 @@ def decode_page(issue, number, encoded):
 
 
 collections = read_js(ROOT / 'data.js')
-assert len(collections) == 17
+assert len(collections) == 18
 assert len({collection['slug'] for collection in collections}) == len(collections)
 assert (ROOT / 'index.html').is_file()
 assert (ROOT / 'app.js').is_file()
@@ -122,7 +122,17 @@ assert [number for number, page in enumerate(st_issues['067']['pages'], 1) if pa
 assert None not in st_issues['079']['pages']
 assert sum(page is None for issue in st_issues.values() for page in issue['pages']) == 26
 
-assert issue_count == 1469
-assert scan_count == 167022
-assert gap_count == 4036
+micro = next(collection for collection in collections if collection['slug'] == 'micro-7')
+micro_issues = {issue['slug']: issue for issue in micro['issues']}
+assert len(micro_issues) == 14 and {'005', '011', '029', 'HS-00', 'HS-01'} <= micro_issues.keys()
+assert [number for number, page in enumerate(micro_issues['005']['pages'], 1) if page is None] == [59, 60, 61, 62]
+assert [number for number, page in enumerate(micro_issues['011']['pages'], 1) if page is None] == [51, 52, 93, 94]
+assert [number for number, page in enumerate(micro_issues['012']['pages'], 1) if page is None] == [49, 50, 51, 52]
+assert micro_issues['HS-00']['pages'][1] // 3 == micro_issues['HS-00']['pages'][2] // 3
+assert [micro_issues['HS-00']['pages'][1] % 3, micro_issues['HS-00']['pages'][2] % 3] == [1, 2]
+assert {slug for slug, issue in micro_issues.items() if issue.get('notes')} == {'020', '021', '028', '029'}
+
+assert issue_count == 1483
+assert scan_count == 168920
+assert gap_count == 4048
 print(f'Validated {issue_count} issues, {scan_count} scans, {gap_count} missing positions.')
